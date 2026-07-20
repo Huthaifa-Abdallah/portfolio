@@ -8,52 +8,35 @@ const t = useTranslations(lang);
 ---
 
 <Section id="contact" number="05" title={t('section.contact')}>
-  <div
-    data-reveal
-    class="rounded-3xl bg-gradient-to-br from-amber-500/50 via-zinc-200/40 to-rose-500/30 p-px dark:from-amber-400/40 dark:via-white/10 dark:to-rose-400/25"
-  >
-    <div
-      class="spot rounded-[calc(1.5rem-1px)] bg-white/95 px-6 py-10 sm:px-10 sm:py-14 dark:bg-[#0b0b0f]/95"
-    >
-      <p
-        class="text-4xl leading-tight font-bold tracking-tight text-zinc-950 sm:text-6xl dark:text-zinc-50"
+  <div data-reveal class="bg-panel text-panel px-6 py-12 sm:px-12 sm:py-16">
+    <p class="display text-[15vw] leading-none sm:text-8xl">
+      {t('contact.big.pre')}{t('contact.big.hl')}.
+    </p>
+
+    <p class="text-panel-muted mt-6 max-w-[55ch] text-[15px] leading-relaxed">
+      {t('contact.lead')}
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      <a
+        href={`mailto:${SITE.email}`}
+        class="bg-[var(--panel-fg)] px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase text-[var(--panel-bg)] transition-opacity hover:opacity-85"
       >
-        {t('contact.big.pre')}<span class="serif-hl text-ember">{t('contact.big.hl')}</span><span
-          class="text-accent dark:text-accent-bright">.</span
-        >
-      </p>
-
-      <p class="mt-5 max-w-[55ch] text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {t('contact.lead')}
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href={`mailto:${SITE.email}`}
-          class="rounded-xl bg-zinc-950 px-6 py-3 text-[15px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-        >
-          {t('contact.emailMe')}
-        </a>
-        <a
-          href={SITE.cvPath}
-          download
-          class="panel rounded-xl px-6 py-3 text-[15px] font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50"
-        >
-          {t('contact.downloadCv')}
-          <span class="ms-1.5 font-normal text-zinc-400 dark:text-zinc-500">
-            {t('contact.cvNote')}
-          </span>
-        </a>
-      </div>
-
-      <p class="mt-6 font-mono text-sm text-zinc-500" dir="ltr">
-        <a
-          href={`mailto:${SITE.email}`}
-          class="underline-offset-4 hover:text-accent hover:underline dark:hover:text-accent-bright"
-        >
-          {SITE.email}
-        </a>
-      </p>
+        {t('contact.emailMe')}
+      </a>
+      <a
+        href={SITE.cvPath}
+        download
+        class="border border-[var(--panel-fg)]/50 px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase transition-colors hover:border-[var(--panel-fg)]"
+      >
+        {t('contact.downloadCv')}
+      </a>
     </div>
+
+    <p class="mt-7 font-mono text-sm" dir="ltr">
+      <a href={`mailto:${SITE.email}`} class="underline underline-offset-4 hover:opacity-80">
+        {SITE.email}
+      </a>
+    </p>
   </div>
 </Section>

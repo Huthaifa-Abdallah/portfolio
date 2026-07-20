@@ -1,62 +1,47 @@
 /**
  * Generates public/og.png (1200x630) for Open Graph / Twitter cards.
- * Run: npm run og
+ * Cream-on-ink poster style. Run: npm run og
  */
 import sharp from 'sharp';
 
-const zinc950 = '#09090b';
-const zinc900 = '#18181b';
-const zinc700 = '#3f3f46';
-const zinc400 = '#a1a1aa';
-const zinc50 = '#fafafa';
-const amber400 = '#fbbf24';
+const ink = '#161615';
+const inkSoft = '#1e1d1b';
+const cream = '#f2e3c4';
+const creamMuted = '#a99d88';
+const creamFaint = '#8d8470';
+const lineSoft = 'rgb(242,227,196)';
 
 const sans = `'Helvetica Neue', Helvetica, Arial, sans-serif`;
-const serif = `Georgia, 'Times New Roman', serif`;
 
 const svg = `
 <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="glow" cx="35%" cy="0%" r="80%">
-      <stop offset="0%" stop-color="${amber400}" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="${amber400}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="95%" cy="10%" r="60%">
-      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ember" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="55%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#fb7185"/>
-    </linearGradient>
-  </defs>
+  <rect width="1200" height="630" fill="${ink}"/>
 
-  <rect width="1200" height="630" fill="${zinc950}"/>
-  <rect width="1200" height="460" fill="url(#glow)"/>
-  <rect width="1200" height="460" fill="url(#glow2)"/>
+  <!-- hairline frame -->
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="${lineSoft}" stroke-opacity="0.25" stroke-width="1.5"/>
 
-  <text x="80" y="135" font-family=${JSON.stringify(sans)} font-size="30" font-weight="700" fill="${amber400}">huthifa<tspan fill="${zinc400}">.</tspan></text>
+  <text x="80" y="128" font-family=${JSON.stringify(sans)} font-size="20" letter-spacing="6" font-weight="700" fill="${creamFaint}">HUTHIFA TABANJAH — PORTFOLIO</text>
 
-  <text x="78" y="300" font-family=${JSON.stringify(sans)} font-size="80" font-weight="700" fill="${zinc50}">Huthifa Tabanjah<tspan fill="url(#ember)">.</tspan></text>
-  <text x="80" y="368" font-family=${JSON.stringify(sans)} font-size="31" fill="${zinc400}">Amazon <tspan font-family=${JSON.stringify(serif)} font-style="italic" fill="url(#ember)">Payments</tspan> intern · Competitive programmer · Backend developer</text>
+  <text x="74" y="278" font-family=${JSON.stringify(sans)} font-size="108" font-weight="900" letter-spacing="-2" fill="${cream}">AMAZON PAYMENTS</text>
+  <text x="74" y="392" font-family=${JSON.stringify(sans)} font-size="108" font-weight="900" letter-spacing="-2" fill="none" stroke="${cream}" stroke-width="2.5">INTERN.</text>
+
+  <text x="80" y="452" font-family=${JSON.stringify(sans)} font-size="26" fill="${creamMuted}">Competitive programmer · Backend developer · Amman, Jordan</text>
 
   <!-- payment-flow motif -->
-  <path d="M80 505 H 1120" stroke="${zinc700}" stroke-width="2" fill="none"/>
-  <g fill="${zinc900}" stroke="${zinc700}" stroke-width="2">
-    <rect x="80"  y="481" width="170" height="48" rx="12"/>
-    <rect x="360" y="481" width="170" height="48" rx="12"/>
-    <rect x="640" y="481" width="170" height="48" rx="12"/>
-    <rect x="920" y="481" width="170" height="48" rx="12"/>
+  <path d="M80 528 H 1120" stroke="${lineSoft}" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+  <g fill="${inkSoft}" stroke="${lineSoft}" stroke-opacity="0.5" stroke-width="1.5">
+    <rect x="80"  y="506" width="160" height="44"/>
+    <rect x="357" y="506" width="160" height="44"/>
+    <rect x="634" y="506" width="160" height="44"/>
+    <rect x="911" y="506" width="160" height="44"/>
   </g>
-  <g font-family=${JSON.stringify(sans)} font-size="19" fill="${zinc400}" text-anchor="middle">
-    <text x="165"  y="512">Request</text>
-    <text x="445"  y="512">Validate</text>
-    <text x="725"  y="512">Authorize</text>
-    <text x="1005" y="512">Record</text>
+  <g font-family=${JSON.stringify(sans)} font-size="17" letter-spacing="2" fill="${creamMuted}" text-anchor="middle">
+    <text x="160"  y="534">REQUEST</text>
+    <text x="437"  y="534">VALIDATE</text>
+    <text x="714"  y="534">AUTHORIZE</text>
+    <text x="991" y="534">RECORD</text>
   </g>
-  <circle cx="585" cy="505" r="16" fill="${amber400}" opacity="0.25"/>
-  <circle cx="585" cy="505" r="10" fill="${amber400}"/>
+  <circle cx="575" cy="528" r="9" fill="${cream}"/>
 </svg>`;
 
 const png = await sharp(Buffer.from(svg)).png().toBuffer();
@@ -64,7 +49,7 @@ await sharp(png).toFile('public/og.png');
 
 // Sanity check: if fonts failed to resolve, the headline region is flat background.
 const { channels } = await sharp(png)
-  .extract({ left: 80, top: 230, width: 1000, height: 100 })
+  .extract({ left: 80, top: 190, width: 1000, height: 100 })
   .greyscale()
   .stats();
 const stdev = channels[0].stdev;

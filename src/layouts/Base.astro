@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import '@fontsource-variable/inter';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/manrope';
+import '@fontsource/anton';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site.config';
@@ -41,8 +41,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0e6cf" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161615" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -76,7 +76,7 @@ const ogImage = new URL('/og.png', Astro.site);
       })}
     />
 
-    <!-- Theme before first paint (dark by default) + js gate for animation -->
+    <!-- Theme before first paint (ink by default) + js gate for animation -->
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('theme');
@@ -86,14 +86,10 @@ const ogImage = new URL('/og.png', Astro.site);
       })();
     </script>
   </head>
-  <body
-    class="flex min-h-dvh flex-col bg-zinc-50 font-sans text-zinc-800 antialiased dark:bg-[#09090c] dark:text-zinc-300"
-  >
-    <div class="aurora" aria-hidden="true"><span></span><span></span></div>
-
+  <body class="bg-base text-fg flex min-h-dvh flex-col font-sans antialiased">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+      class="bg-panel text-panel sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2"
     >
       {t('nav.skipToContent')}
     </a>
@@ -118,16 +114,7 @@ const ogImage = new URL('/og.png', Astro.site);
       );
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-      // Spotlight cards: cursor-tracked highlight
-      document.querySelectorAll<HTMLElement>('.spot').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-        });
-      });
-
-      // Scrollspy: highlight the section currently in view in the nav
+      // Scrollspy: underline the section currently in view
       const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-navlink]');
       if (navLinks.length) {
         const byId = new Map<string, HTMLAnchorElement[]>();

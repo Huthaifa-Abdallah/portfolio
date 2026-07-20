@@ -7,23 +7,23 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-zinc-200/70 dark:border-white/[0.07]">
+<footer class="border-line-soft border-t">
   <div
-    class="mx-auto flex w-full max-w-5xl flex-col justify-between gap-4 px-4 py-10 sm:flex-row sm:items-center sm:px-6"
+    class="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 px-4 py-10 sm:flex-row sm:items-center sm:px-6"
   >
     <div>
-      <p class="text-sm text-zinc-500">© {year} {t('footer.rights')}</p>
-      <p class="mt-1 font-mono text-xs text-zinc-400 dark:text-zinc-600">
+      <p class="text-muted text-sm font-semibold">© {year} {t('footer.rights')}</p>
+      <p class="text-faint mt-1 font-mono text-xs">
         {t('footer.handmade')}
         {t('footer.builtWith')}
       </p>
     </div>
-    <ul class="flex items-center gap-1">
+    <ul class="flex items-center gap-5">
       <li>
         <a
           href={SITE.github}
           aria-label={t('a11y.github')}
-          class="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+          class="text-muted hover:text-strong transition-colors"
           rel="me noopener"
           target="_blank"
         >
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
         <a
           href={SITE.linkedin}
           aria-label={t('a11y.linkedin')}
-          class="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+          class="text-muted hover:text-strong transition-colors"
           rel="me noopener"
           target="_blank"
         >
@@ -67,7 +67,7 @@ const year = new Date().getFullYear();
         <a
           href={`mailto:${SITE.email}`}
           aria-label={t('a11y.email')}
-          class="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+          class="text-muted hover:text-strong transition-colors"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
