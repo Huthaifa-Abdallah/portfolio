@@ -29,6 +29,14 @@ const t = useTranslations(lang);
       >
         {t('contact.emailMe')}
       </a>
+      <button
+        type="button"
+        data-copy-email={SITE.email}
+        data-copied-label={t('contact.copied')}
+        class="cursor-pointer border border-[var(--panel-fg)]/50 px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase transition-colors hover:border-[var(--panel-fg)]"
+      >
+        {t('contact.copy')}
+      </button>
       <a
         href={SITE.cvPath}
         download
@@ -45,3 +53,22 @@ const t = useTranslations(lang);
     </p>
   </div>
 </Section>
+
+<script>
+  // Copy email to clipboard with visual + SR feedback
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    const original = btn.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyEmail ?? '');
+        btn.textContent = btn.dataset.copiedLabel ?? 'Copied';
+        btn.setAttribute('aria-live', 'polite');
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      } catch {
+        /* clipboard unavailable: mailto link and visible address remain */
+      }
+    });
+  });
+</script>

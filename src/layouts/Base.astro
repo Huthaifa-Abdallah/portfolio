@@ -76,6 +76,10 @@ const ogImage = new URL('/og.png', Astro.site);
       })}
     />
 
+    <!-- Vercel Web Analytics: activates once enabled in the Vercel dashboard.
+         Cookieless and privacy-friendly; silently no-ops on other hosts. -->
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+
     <!-- Theme before first paint (ink by default) + js gate for animation -->
     <script is:inline>
       (() => {

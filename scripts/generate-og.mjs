@@ -24,10 +24,10 @@ const svg = `
 
   <text x="84" y="130" font-family=${JSON.stringify(sans)} font-size="20" letter-spacing="6" font-weight="700" fill="${faint}"><tspan fill="${orange}">//</tspan> HUTHIFA TABNJA — PORTFOLIO</text>
 
-  <text x="80" y="280" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="${porcelain}">AMAZON PAYMENTS</text>
-  <text x="80" y="394" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="none" stroke="${orange}" stroke-width="3">INTERN.</text>
+  <text x="80" y="280" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="${porcelain}">BACKEND</text>
+  <text x="80" y="394" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="none" stroke="${orange}" stroke-width="3">ENGINEER.</text>
 
-  <text x="84" y="454" font-family=${JSON.stringify(sans)} font-size="26" fill="${muted}">Competitive programmer · Backend developer · Amman, Jordan</text>
+  <text x="84" y="454" font-family=${JSON.stringify(sans)} font-size="26" fill="${muted}">Trained in Amazon Payments · Competitive programmer · Amman, Jordan</text>
 
   <!-- nameplate -->
   <path d="M80 502 H 1120" stroke="${line}" stroke-opacity="0.18" stroke-width="1.5" fill="none"/>
