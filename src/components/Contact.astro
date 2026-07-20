@@ -7,31 +7,46 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Section id="contact" title={t('section.contact')}>
-  <p class="max-w-prose text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-    {t('contact.lead')}
-  </p>
+<Section id="contact" number="05" title={t('section.contact')}>
+  <div data-reveal>
+    <p
+      class="text-4xl leading-tight font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50"
+    >
+      {t('contact.big.pre')}<span class="serif-hl text-accent dark:text-accent-bright"
+        >{t('contact.big.hl')}</span
+      ><span class="text-accent dark:text-accent-bright">.</span>
+    </p>
 
-  <div class="mt-6 flex flex-wrap items-center gap-3">
-    <a
-      href={`mailto:${SITE.email}`}
-      class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-800 dark:bg-accent-bright dark:text-zinc-950 dark:hover:bg-amber-300"
-    >
-      {t('contact.emailMe')}
-    </a>
-    <a
-      href={SITE.cvPath}
-      download
-      class="rounded-lg border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-50"
-    >
-      {t('contact.downloadCv')}
-      <span class="ms-1.5 font-normal text-zinc-400 dark:text-zinc-500">{t('contact.cvNote')}</span>
-    </a>
+    <p class="mt-5 max-w-[55ch] text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+      {t('contact.lead')}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={`mailto:${SITE.email}`}
+        class="rounded-xl bg-zinc-950 px-6 py-3 text-[15px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+      >
+        {t('contact.emailMe')}
+      </a>
+      <a
+        href={SITE.cvPath}
+        download
+        class="rounded-xl border border-zinc-300 px-6 py-3 text-[15px] font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-50"
+      >
+        {t('contact.downloadCv')}
+        <span class="ms-1.5 font-normal text-zinc-400 dark:text-zinc-500">
+          {t('contact.cvNote')}
+        </span>
+      </a>
+    </div>
+
+    <p class="mt-6 font-mono text-sm text-zinc-500" dir="ltr">
+      <a
+        href={`mailto:${SITE.email}`}
+        class="underline-offset-4 hover:text-accent hover:underline dark:hover:text-accent-bright"
+      >
+        {SITE.email}
+      </a>
+    </p>
   </div>
-
-  <p class="mt-5 font-mono text-sm text-zinc-500" dir="ltr">
-    <a href={`mailto:${SITE.email}`} class="hover:text-accent dark:hover:text-accent-bright">
-      {SITE.email}
-    </a>
-  </p>
 </Section>

@@ -8,11 +8,16 @@ const t = useTranslations(lang);
 <figure
   data-payment-flow
   data-flag="off"
-  class="flow mt-6 rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+  class="flow mt-7 rounded-2xl border border-zinc-200 bg-white/70 p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/40"
 >
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <figcaption class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+    <figcaption class="flex flex-wrap items-center gap-2.5 text-sm font-medium text-zinc-900 dark:text-zinc-100">
       {t('flow.title')}
+      <span
+        class="rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide text-accent uppercase dark:border-accent-bright/25 dark:bg-accent-bright/10 dark:text-accent-bright"
+      >
+        {t('flow.interactive')}
+      </span>
     </figcaption>
 
     <button
@@ -65,9 +70,19 @@ const t = useTranslations(lang);
       <path class="line route-flagged" d="M332 38 C 356 38 340 78 340 116" marker-end="url(#arrow)"
       ></path>
 
-      <!-- moving dots (SMIL; paused when prefers-reduced-motion) -->
+      <!-- moving dots with soft halos (SMIL; paused when prefers-reduced-motion) -->
+      <circle r="10" class="dot halo dot-legacy">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M 54 140 H 503"></animateMotion>
+      </circle>
       <circle r="5" class="dot dot-legacy">
         <animateMotion dur="4s" repeatCount="indefinite" path="M 54 140 H 503"></animateMotion>
+      </circle>
+      <circle r="10" class="dot halo dot-flagged">
+        <animateMotion
+          dur="4.5s"
+          repeatCount="indefinite"
+          path="M 54 140 H 194 C 240 140 220 38 277 38 C 334 38 355 60 355 140 H 503"
+        ></animateMotion>
       </circle>
       <circle r="5" class="dot dot-flagged">
         <animateMotion
@@ -146,6 +161,9 @@ const t = useTranslations(lang);
   }
   .dot {
     fill: var(--hot);
+  }
+  .dot.halo {
+    opacity: 0.22;
   }
 
   /* flag OFF: detour dimmed, flagged dot hidden */

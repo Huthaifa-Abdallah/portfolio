@@ -8,41 +8,54 @@ const t = useTranslations(lang);
 const items = projects[lang];
 ---
 
-<Section id="projects" title={t('section.projects')}>
+<Section id="projects" number="02" title={t('section.projects')}>
   <div class="space-y-6">
     {
-      items.map((project) => (
-        <article class="rounded-xl border border-zinc-200 p-5 transition-colors hover:border-zinc-300 sm:p-6 dark:border-zinc-800 dark:hover:border-zinc-700">
-          <header class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 class="text-lg font-semibold text-zinc-950 dark:text-zinc-50">{project.name}</h3>
-            <p class="text-sm text-zinc-500">{project.year}</p>
+      items.map((project, i) => (
+        <article
+          data-reveal
+          style={`--reveal-delay: ${i * 70}ms`}
+          class="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-amber-600/[0.06] sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-accent-bright/30 dark:hover:shadow-amber-400/[0.04]"
+        >
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-3 end-4 font-mono text-[64px] font-bold text-zinc-100 transition-colors select-none group-hover:text-amber-600/15 dark:text-zinc-800/60 dark:group-hover:text-amber-400/15"
+          >
+            0{i + 1}
+          </span>
+
+          <header class="relative flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 class="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              {project.name}
+            </h3>
+            <p class="font-mono text-sm text-zinc-500">{project.year}</p>
           </header>
 
-          <dl class="mt-4 space-y-3 text-[15px] leading-relaxed">
+          <dl class="relative mt-5 space-y-4 text-[15px] leading-relaxed">
             <div>
-              <dt class="text-xs font-semibold uppercase tracking-wider text-accent dark:text-accent-bright">
+              <dt class="font-mono text-[11px] font-semibold tracking-[0.15em] text-accent uppercase dark:text-accent-bright">
                 {t('project.problem')}
               </dt>
               <dd class="mt-1 text-zinc-600 dark:text-zinc-400">{project.problem}</dd>
             </div>
             <div>
-              <dt class="text-xs font-semibold uppercase tracking-wider text-accent dark:text-accent-bright">
+              <dt class="font-mono text-[11px] font-semibold tracking-[0.15em] text-accent uppercase dark:text-accent-bright">
                 {t('project.approach')}
               </dt>
               <dd class="mt-1 text-zinc-600 dark:text-zinc-400">{project.approach}</dd>
             </div>
             <div>
-              <dt class="text-xs font-semibold uppercase tracking-wider text-accent dark:text-accent-bright">
+              <dt class="font-mono text-[11px] font-semibold tracking-[0.15em] text-accent uppercase dark:text-accent-bright">
                 {t('project.outcome')}
               </dt>
               <dd class="mt-1 text-zinc-600 dark:text-zinc-400">{project.outcome}</dd>
             </div>
           </dl>
 
-          <footer class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <footer class="relative mt-6 flex flex-wrap items-center justify-between gap-3">
             <ul class="flex flex-wrap gap-1.5" aria-label={t('project.stack')}>
               {project.stack.map((tech) => (
-                <li class="rounded-full border border-zinc-200 px-2.5 py-0.5 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                <li class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                   {tech}
                 </li>
               ))}
@@ -51,7 +64,7 @@ const items = projects[lang];
               href={project.link}
               target="_blank"
               rel="noopener"
-              class="text-sm font-medium text-accent hover:underline dark:text-accent-bright"
+              class="text-sm font-medium text-accent underline-offset-4 hover:underline dark:text-accent-bright"
             >
               {t('project.viewOnGithub')} ↗
             </a>

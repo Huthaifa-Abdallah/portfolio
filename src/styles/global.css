@@ -5,13 +5,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Single accent: amber. Use `accent` on light, `accent-bright` on dark. */
+  /* Single accent: amber. `accent` on light, `accent-bright` on dark. */
   --color-accent: #b45309; /* amber-700 — 5.3:1 on white, AA for small text */
   --color-accent-bright: #fbbf24; /* amber-400 — passes contrast on near-black */
 
   --font-sans:
     'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Roboto, sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-arabic:
     'IBM Plex Sans Arabic', 'Inter Variable', ui-sans-serif, system-ui,
     sans-serif;
@@ -24,6 +25,105 @@ html {
 /* Arabic pages get the Arabic-first font stack */
 html[lang='ar'] body {
   font-family: var(--font-arabic);
+}
+/* Faux-italic looks wrong in Arabic script — never slant it */
+html[lang='ar'] .italic,
+html[lang='ar'] em,
+html[lang='ar'] i {
+  font-style: normal;
+}
+
+/* ---------------------------------------------------------------------------
+   Background scene: faint dot grid + a single warm glow behind the hero.
+   Fixed pseudo-layers → zero layout cost, GPU-cheap.
+--------------------------------------------------------------------------- */
+body {
+  --dot: rgb(63 63 70 / 0.16);
+  --glow: rgb(217 119 6 / 0.09);
+  position: relative;
+}
+:root.dark body {
+  --dot: rgb(244 244 245 / 0.055);
+  --glow: rgb(251 191 36 / 0.065);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, 100vw);
+  height: 540px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, var(--glow), transparent 65%);
+}
+
+/* ---------------------------------------------------------------------------
+   Editorial serif highlight — the site's typographic signature.
+   In Arabic (no italic tradition) it becomes extra-bold instead.
+--------------------------------------------------------------------------- */
+.serif-hl {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+html[lang='ar'] .serif-hl {
+  font-family: var(--font-arabic);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion: entrance animation (hero) + scroll reveals (sections).
+   Both are gated on html.js so a no-JS visit shows everything,
+   and both collapse instantly under prefers-reduced-motion.
+--------------------------------------------------------------------------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html.js .anim-in {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js .anim-in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 ::selection {

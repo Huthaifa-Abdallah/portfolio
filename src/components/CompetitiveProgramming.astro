@@ -12,16 +12,20 @@ const stats = cpStats[lang];
 const cf = await getCodeforcesStats();
 ---
 
-<Section id="cp" title={t('section.cp')}>
+<Section id="cp" number="03" title={t('section.cp')}>
   <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     {
-      stats.map((stat) => (
-        <div class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <dd class="order-first text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+      stats.map((stat, i) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${i * 70}ms`}
+          class="group rounded-2xl border border-zinc-200 bg-white/70 p-6 transition-colors hover:border-accent/40 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-accent-bright/30"
+        >
+          <dd class="order-first bg-gradient-to-b from-zinc-950 to-zinc-500 bg-clip-text text-4xl font-bold tracking-tight text-transparent tabular-nums sm:text-5xl dark:from-white dark:to-zinc-500">
             {stat.value}
           </dd>
-          <dt class="mt-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">{stat.label}</dt>
-          <p class="mt-0.5 text-sm text-zinc-500">{stat.detail}</p>
+          <dt class="mt-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">{stat.label}</dt>
+          <p class="mt-0.5 font-mono text-xs text-zinc-500">{stat.detail}</p>
         </div>
       ))
     }
@@ -29,7 +33,10 @@ const cf = await getCodeforcesStats();
 
   {
     cf && (
-      <div class="mt-6 rounded-xl border border-accent/30 bg-amber-50/50 p-5 dark:border-accent-bright/25 dark:bg-amber-950/15">
+      <div
+        data-reveal
+        class="mt-6 rounded-2xl border border-accent/30 bg-amber-50/50 p-6 dark:border-accent-bright/25 dark:bg-amber-950/15"
+      >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             {t('cp.live.title')} — <span class="font-mono">{cf.handle}</span>
@@ -38,16 +45,18 @@ const cf = await getCodeforcesStats();
             href={`https://codeforces.com/profile/${cf.handle}`}
             target="_blank"
             rel="noopener"
-            class="text-sm font-medium text-accent hover:underline dark:text-accent-bright"
+            class="text-sm font-medium text-accent underline-offset-4 hover:underline dark:text-accent-bright"
           >
             {t('cp.live.profile')} ↗
           </a>
         </div>
-        <dl class="mt-3 flex flex-wrap gap-x-10 gap-y-3">
+        <dl class="mt-4 flex flex-wrap gap-x-12 gap-y-3">
           {cf.rating !== null && (
             <div>
-              <dd class="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{cf.rating}</dd>
-              <dt class="text-xs text-zinc-500">
+              <dd class="text-3xl font-bold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                {cf.rating}
+              </dd>
+              <dt class="mt-0.5 font-mono text-xs text-zinc-500">
                 {t('cp.live.rating')}
                 {cf.rank ? ` · ${cf.rank}` : ''}
               </dt>
@@ -55,14 +64,18 @@ const cf = await getCodeforcesStats();
           )}
           {cf.maxRating !== null && (
             <div>
-              <dd class="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{cf.maxRating}</dd>
-              <dt class="text-xs text-zinc-500">{t('cp.live.maxRating')}</dt>
+              <dd class="text-3xl font-bold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                {cf.maxRating}
+              </dd>
+              <dt class="mt-0.5 font-mono text-xs text-zinc-500">{t('cp.live.maxRating')}</dt>
             </div>
           )}
           {cf.solved !== null && (
             <div>
-              <dd class="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{cf.solved}</dd>
-              <dt class="text-xs text-zinc-500">{t('cp.live.solved')}</dt>
+              <dd class="text-3xl font-bold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                {cf.solved}
+              </dd>
+              <dt class="mt-0.5 font-mono text-xs text-zinc-500">{t('cp.live.solved')}</dt>
             </div>
           )}
         </dl>
