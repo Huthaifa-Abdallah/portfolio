@@ -55,48 +55,59 @@ const socials = [
 ];
 ---
 
-<section class="mx-auto w-full max-w-6xl px-4 pt-28 pb-14 sm:px-6 sm:pt-36">
-  <div class="anim-in flex items-center gap-4" style="--d: 0ms">
-    <img
-      src="/avatar.webp"
-      alt={t('a11y.avatar')}
-      width="64"
-      height="64"
-      loading="eager"
-      fetchpriority="high"
-      class="border-line bg-soft h-14 w-14 border object-contain p-1"
-    />
-    <p class="text-faint font-mono text-xs tracking-[0.25em] uppercase">
-      <span class="text-accent" aria-hidden="true">//</span>
-      {t('hero.name')} — Portfolio
-    </p>
-  </div>
+<section class="mx-auto w-full max-w-7xl px-4 pt-28 pb-14 sm:px-6 sm:pt-36">
+  <p class="anim-in text-faint font-mono text-xs tracking-[0.25em] uppercase" style="--d: 0ms">
+    <span class="text-accent" aria-hidden="true">//</span>
+    {t('hero.name')} — Portfolio
+  </p>
 
-  <div class="mt-6 grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
-    <h1 class="display text-fg text-[17vw] sm:text-7xl md:text-8xl lg:text-[6.2rem]">
-      <span class="block overflow-hidden">
-        <span class="mask-rise" style="--d: 80ms">
-          {t('hero.l1.pre')}<span class="outline-text">{t('hero.l1.hl')}</span>{t('hero.l1.post')}
-        </span>
+  <!-- Full-width poster headline: every line gets the whole row -->
+  <h1 class="display hero-h1 text-fg mt-8">
+    <span class="block overflow-hidden">
+      <span class="mask-rise" style="--d: 80ms">
+        {t('hero.l1.pre')}<span class="outline-text">{t('hero.l1.hl')}</span>{t('hero.l1.post')}
       </span>
-      <span class="block overflow-hidden">
-        <span class="mask-rise" style="--d: 200ms">
-          {t('hero.l2.pre')}{t('hero.l2.hl')}{t('hero.l2.post')}
-        </span>
+    </span>
+    <span class="block overflow-hidden">
+      <span class="mask-rise" style="--d: 200ms">
+        {t('hero.l2.pre')}{t('hero.l2.hl')}{t('hero.l2.post')}
       </span>
-      <span class="block overflow-hidden">
-        <span class="mask-rise text-faint" style="--d: 320ms">
-          {t('hero.l3')}
-        </span>
+    </span>
+    <span class="block overflow-hidden">
+      <span class="mask-rise text-faint" style="--d: 320ms">
+        {t('hero.l3')}
       </span>
-    </h1>
+    </span>
+  </h1>
 
-    <!-- Fact plate -->
-    <div class="anim-in border-line tick hidden border lg:block" style="--d: 300ms">
+  <!-- Sub + facts: text breathes on the left, data plate on the right -->
+  <div class="mt-14 grid items-start gap-10 lg:grid-cols-[1fr_430px]">
+    <div>
+      <p class="anim-in text-muted max-w-2xl text-lg leading-relaxed sm:text-xl" style="--d: 380ms">
+        {t('hero.sub')}
+      </p>
+      <div class="anim-in mt-9 flex flex-wrap items-center gap-3" style="--d: 440ms">
+        <a
+          href="#projects"
+          class="btn-solid px-8 py-4 text-xs font-bold tracking-[0.18em] uppercase"
+        >
+          {t('hero.cta.projects')}
+        </a>
+        <a
+          href={SITE.cvPath}
+          download
+          class="btn-ghost px-8 py-4 text-xs font-bold tracking-[0.18em] uppercase"
+        >
+          {t('hero.cta.cv')}
+        </a>
+      </div>
+    </div>
+
+    <div class="anim-in border-line tick border" style="--d: 500ms">
       <dl class="divide-line-soft divide-y">
         {
           facts.map((fact) => (
-            <div class="px-5 py-4">
+            <div class="hover:bg-soft px-5 py-4 transition-colors">
               <dt class="text-faint flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] uppercase">
                 {fact.live && (
                   <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -114,52 +125,8 @@ const socials = [
     </div>
   </div>
 
-  <div class="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-    <p class="anim-in text-muted max-w-xl text-lg leading-relaxed" style="--d: 360ms">
-      {t('hero.sub')}
-    </p>
-
-    <div class="anim-in flex flex-wrap items-center gap-3" style="--d: 440ms">
-      <a
-        href="#projects"
-        class="btn-solid px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase"
-      >
-        {t('hero.cta.projects')}
-      </a>
-      <a
-        href={SITE.cvPath}
-        download
-        class="btn-ghost px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase"
-      >
-        {t('hero.cta.cv')}
-      </a>
-    </div>
-  </div>
-
-  <!-- Fact plate on mobile -->
-  <div class="anim-in border-line tick mt-10 border lg:hidden" style="--d: 500ms">
-    <dl class="divide-line-soft divide-y">
-      {
-        facts.map((fact) => (
-          <div class="px-5 py-4">
-            <dt class="text-faint flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] uppercase">
-              {fact.live && (
-                <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60" />
-                  <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                </span>
-              )}
-              {fact.label}
-            </dt>
-            <dd class="text-fg mt-1.5 text-sm font-bold">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </div>
-
   <!-- Connect rail: loud, unmissable -->
-  <ul class="anim-in border-line mt-10 grid border sm:grid-cols-3" style="--d: 520ms">
+  <ul class="anim-in border-line mt-12 grid border sm:grid-cols-3" style="--d: 540ms">
     {
       socials.map((social) => (
         <li class="border-line-soft border-b last:border-b-0 sm:border-e sm:border-b-0 sm:last:border-e-0">
