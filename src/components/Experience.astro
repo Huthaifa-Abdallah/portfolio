@@ -6,40 +6,106 @@ import { experience } from '../data/experience';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const entries = experience[lang];
+const featured = entries.filter((e) => e.current && e.tags);
+const rest = entries.filter((e) => !(e.current && e.tags));
 ---
 
-<Section id="experience" number="01" title={t('section.experience')}>
-  <ol class="divide-line-soft border-line-soft divide-y border-b">
-    {
-      entries.map((entry) => (
-        <li data-reveal class="grid gap-4 py-10 first:pt-0 md:grid-cols-[200px_1fr] md:gap-10">
-          <div>
-            <p class="text-muted font-mono text-sm">{entry.period}</p>
-            <p class="text-faint mt-1 font-mono text-xs">{entry.location}</p>
-            {entry.current && (
-              <span class="border-accent text-accent mt-3 inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase">
-                <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60" />
-                  <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                </span>
-                {t('exp.now')}
+<Section
+  id="experience"
+  number="01"
+  title={t('section.experience')}
+  subtitle={t('section.experience.sub')}
+  count={String(entries.length).padStart(2, '0')}
+>
+  <!-- Featured: the entry that earns the spotlight -->
+  {
+    featured.map((entry) => (
+      <article
+        data-reveal
+        class="border-line tick bg-card relative overflow-hidden border p-6 sm:p-10"
+      >
+        <span
+          aria-hidden="true"
+          class="display pointer-events-none absolute -top-4 end-4 text-[110px] select-none"
+          style="color: var(--line-soft)"
+        >
+          01
+        </span>
+
+        <div class="relative">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="border-accent text-accent inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase">
+              <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60" />
+                <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               </span>
-            )}
+              {t('exp.now')}
+            </span>
+            <p class="text-faint font-mono text-xs">
+              {entry.period} · {entry.location}
+            </p>
           </div>
-          <div>
-            <h3 class="display text-fg text-2xl sm:text-3xl">{entry.role}</h3>
-            <p class="text-muted mt-2 font-semibold">{entry.org}</p>
-            <ul class="text-muted mt-5 space-y-2.5 text-[15px] leading-relaxed">
-              {entry.bullets.map((bullet) => (
-                <li class="flex gap-3">
-                  <span aria-hidden="true" class="text-accent mt-px select-none">
-                    —
-                  </span>
-                  {bullet}
+
+          <h3 class="display text-fg mt-5 text-3xl sm:text-5xl">{entry.role}</h3>
+          <p class="text-accent mt-3 text-lg font-bold">{entry.org}</p>
+
+          <ul class="text-muted mt-7 grid gap-x-10 gap-y-3 text-[15px] leading-relaxed sm:grid-cols-2">
+            {entry.bullets.map((bullet) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="text-accent mt-px select-none">
+                  —
+                </span>
+                {bullet}
+              </li>
+            ))}
+          </ul>
+
+          {entry.tags && (
+            <ul class="mt-8 flex flex-wrap gap-2">
+              {entry.tags.map((tag) => (
+                <li class="border-line-soft bg-soft text-muted border px-3 py-1 font-mono text-xs">
+                  {tag}
                 </li>
               ))}
             </ul>
-          </div>
+          )}
+        </div>
+      </article>
+    ))
+  }
+
+  <!-- The rest: compact, quieter rows -->
+  <ol class="divide-line-soft border-line-soft mt-6 divide-y border-t">
+    {
+      rest.map((entry, i) => (
+        <li data-reveal style={`--reveal-delay: ${i * 60}ms`}>
+          <article class="grid gap-3 py-8 md:grid-cols-[64px_1fr_auto] md:gap-8">
+            <span
+              aria-hidden="true"
+              class="display text-faint hidden pt-1 text-2xl opacity-50 select-none md:block"
+            >
+              0{i + 2}
+            </span>
+            <div>
+              <h3 class="display text-fg text-xl sm:text-2xl">{entry.role}</h3>
+              <p class="text-muted mt-1.5 font-semibold">{entry.org}</p>
+              <ul class="text-muted mt-4 space-y-2 text-[15px] leading-relaxed">
+                {entry.bullets.map((bullet) => (
+                  <li class="flex gap-3">
+                    <span aria-hidden="true" class="text-accent mt-px select-none">
+                      —
+                    </span>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p class="text-faint font-mono text-xs md:pt-1.5 md:text-end">
+              {entry.period}
+              <span class="mx-1.5 md:hidden">·</span>
+              <span class="md:mt-1 md:block">{entry.location}</span>
+            </p>
+          </article>
         </li>
       ))
     }

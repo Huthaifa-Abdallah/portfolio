@@ -8,6 +8,8 @@ export interface ExperienceEntry {
   bullets: string[];
   /** Highlights the timeline marker with the accent color. */
   current?: boolean;
+  /** Skill chips rendered on the featured entry. */
+  tags?: string[];
 }
 
 /**
@@ -22,6 +24,7 @@ export const experience: Record<Lang, ExperienceEntry[]> = {
       period: 'Apr 2026 – Present',
       location: 'Amman, Jordan',
       current: true,
+      tags: ['Production systems', 'Feature flags', 'Observability', 'Code review'],
       bullets: [
         'Contribute production code to payment-processing systems that handle real customer transactions.',
         'Ship changes behind feature flags with gradual, monitored rollouts.',
@@ -57,6 +60,7 @@ export const experience: Record<Lang, ExperienceEntry[]> = {
       period: 'نيسان 2026 – الآن',
       location: 'عمّان، الأردن',
       current: true,
+      tags: ['أنظمة إنتاجية', 'Feature flags', 'المراقبة والقياس', 'مراجعة الكود'],
       bullets: [
         'أكتب كودًا إنتاجيًا في أنظمة معالجة المدفوعات التي تتعامل مع معاملات حقيقية للعملاء.',
         'أُطلق التغييرات خلف feature flags بطرحٍ تدريجيّ مُراقَب.',

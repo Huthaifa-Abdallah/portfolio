@@ -1,26 +1,39 @@
 ---
 /**
- * Consistent wrapper for homepage sections: anchor id, numbered
- * poster heading, spacing, scroll reveal.
+ * Section = editorial spread: sticky header column (number, title,
+ * subtitle) on the left, content on the right. Stacks on mobile.
  */
 interface Props {
   id: string;
   number: string;
   title: string;
+  subtitle?: string;
+  count?: string;
 }
 
-const { id, number, title } = Astro.props;
+const { id, number, title, subtitle, count } = Astro.props;
 ---
 
-<section id={id} class="scroll-mt-20">
-  <div class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-    <div data-reveal class="border-line-soft border-b pb-6">
-      <p class="text-accent font-mono text-xs tracking-[0.25em] uppercase">/{number}</p>
-      <h2 class="display text-fg mt-3 overflow-hidden text-5xl sm:text-7xl">
+<section id={id} class="border-line-soft scroll-mt-20 border-t">
+  <div
+    class="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[300px_1fr] lg:gap-16"
+  >
+    <div data-reveal class="lg:sticky lg:top-24 lg:self-start">
+      <p class="text-accent font-mono text-xs tracking-[0.25em] uppercase">
+        /{number}
+        {count && <span class="text-faint ms-1">({count})</span>}
+      </p>
+      <h2 class="display text-fg mt-4 overflow-hidden text-4xl sm:text-5xl">
         <span class="mask-line">{title}</span>
       </h2>
+      {
+        subtitle && (
+          <p class="text-faint mt-5 max-w-[26ch] text-sm leading-relaxed">{subtitle}</p>
+        )
+      }
+      <span aria-hidden="true" class="bg-accent mt-6 block h-[3px] w-12"></span>
     </div>
-    <div class="mt-12">
+    <div class="min-w-0">
       <slot />
     </div>
   </div>

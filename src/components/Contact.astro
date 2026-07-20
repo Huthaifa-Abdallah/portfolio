@@ -7,7 +7,12 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Section id="contact" number="04" title={t('section.contact')}>
+<Section
+  id="contact"
+  number="04"
+  title={t('section.contact')}
+  subtitle={t('section.contact.sub')}
+>
   <div data-reveal class="bg-panel text-panel px-6 py-12 sm:px-12 sm:py-16">
     <p class="display text-[clamp(2.2rem,7.5vw,5.75rem)] leading-none">
       {t('contact.big.pre')}{t('contact.big.hl')}.

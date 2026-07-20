@@ -8,7 +8,13 @@ const t = useTranslations(lang);
 const items = projects[lang];
 ---
 
-<Section id="projects" number="02" title={t('section.projects')}>
+<Section
+  id="projects"
+  number="02"
+  title={t('section.projects')}
+  subtitle={t('section.projects.sub')}
+  count={String(items.length).padStart(2, '0')}
+>
   <div class="border-line divide-line-soft divide-y border">
     {
       items.map((project, i) => (
