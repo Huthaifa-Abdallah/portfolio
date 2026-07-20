@@ -60,6 +60,20 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <!-- Structured data: who this site belongs to -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: SITE.name,
+        jobTitle: SITE.role,
+        email: `mailto:${SITE.email}`,
+        url: Astro.site?.toString(),
+        sameAs: [SITE.github, SITE.linkedin],
+      })}
+    />
+
     <!-- Set theme before first paint to avoid a flash of the wrong mode -->
     <script is:inline>
       (() => {

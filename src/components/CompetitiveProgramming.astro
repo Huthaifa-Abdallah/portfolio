@@ -1,12 +1,72 @@
 ---
 import Section from './Section.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { cpStats } from '../data/cp';
+import { getCodeforcesStats } from '../lib/codeforces';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const stats = cpStats[lang];
+
+// Fetched once at build time; null until a handle is set in site.config.ts
+const cf = await getCodeforcesStats();
 ---
 
 <Section id="cp" title={t('section.cp')}>
-  <!-- Built in step 8: JCPC top 25, IEEE Cup 3rd, 600+ solved; live CF card gated on SITE.codeforcesHandle -->
-  <p class="text-sm text-zinc-400 dark:text-zinc-600">…</p>
+  <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {
+      stats.map((stat) => (
+        <div class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+          <dd class="order-first text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            {stat.value}
+          </dd>
+          <dt class="mt-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">{stat.label}</dt>
+          <p class="mt-0.5 text-sm text-zinc-500">{stat.detail}</p>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    cf && (
+      <div class="mt-6 rounded-xl border border-accent/30 bg-amber-50/50 p-5 dark:border-accent-bright/25 dark:bg-amber-950/15">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            {t('cp.live.title')} — <span class="font-mono">{cf.handle}</span>
+          </h3>
+          <a
+            href={`https://codeforces.com/profile/${cf.handle}`}
+            target="_blank"
+            rel="noopener"
+            class="text-sm font-medium text-accent hover:underline dark:text-accent-bright"
+          >
+            {t('cp.live.profile')} ↗
+          </a>
+        </div>
+        <dl class="mt-3 flex flex-wrap gap-x-10 gap-y-3">
+          {cf.rating !== null && (
+            <div>
+              <dd class="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{cf.rating}</dd>
+              <dt class="text-xs text-zinc-500">
+                {t('cp.live.rating')}
+                {cf.rank ? ` · ${cf.rank}` : ''}
+              </dt>
+            </div>
+          )}
+          {cf.maxRating !== null && (
+            <div>
+              <dd class="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{cf.maxRating}</dd>
+              <dt class="text-xs text-zinc-500">{t('cp.live.maxRating')}</dt>
+            </div>
+          )}
+          {cf.solved !== null && (
+            <div>
+              <dd class="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{cf.solved}</dd>
+              <dt class="text-xs text-zinc-500">{t('cp.live.solved')}</dt>
+            </div>
+          )}
+        </dl>
+      </div>
+    )
+  }
 </Section>

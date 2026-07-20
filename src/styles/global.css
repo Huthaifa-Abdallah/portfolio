@@ -6,7 +6,7 @@
 
 @theme {
   /* Single accent: amber. Use `accent` on light, `accent-bright` on dark. */
-  --color-accent: #d97706; /* amber-600 — passes contrast on white */
+  --color-accent: #b45309; /* amber-700 — 5.3:1 on white, AA for small text */
   --color-accent-bright: #fbbf24; /* amber-400 — passes contrast on near-black */
 
   --font-sans:
