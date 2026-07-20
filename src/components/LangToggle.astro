@@ -11,7 +11,17 @@ const href = homePath(otherLang);
   href={href}
   lang={otherLang}
   hreflang={otherLang}
-  class="text-muted hover:text-strong flex h-9 items-center px-2 text-sm font-bold transition-colors"
+  data-lang-toggle
+  class="text-muted hover:text-strong flex h-10 items-center px-2.5 text-sm font-bold transition-colors"
 >
   {t('lang.switch')}
 </a>
+
+<script>
+  // Keep the reader in the same section when switching language
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-toggle]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+    });
+  });
+</script>

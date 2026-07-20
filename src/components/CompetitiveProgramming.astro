@@ -110,7 +110,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
                     </time>
                   </p>
                   {post.data.lang !== lang && (
-                    <span class="border-line-soft text-faint border px-2 py-0.5 font-mono text-[10px] tracking-[0.15em] uppercase">
+                    <span class="border-line-soft text-faint border px-2 py-0.5 font-mono text-[11px] tracking-[0.15em] uppercase">
                       {t('writing.inEnglish')}
                     </span>
                   )}

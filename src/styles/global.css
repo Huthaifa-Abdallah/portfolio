@@ -26,7 +26,7 @@
   --fg: #171511;
   --fg-strong: #000000;
   --muted: #524d42;
-  --faint: #7d7668;
+  --faint: #6e6759;
   --line: rgb(23 21 17 / 0.5);
   --line-soft: rgb(23 21 17 / 0.14);
   --grid: rgb(23 21 17 / 0.045);
@@ -43,7 +43,7 @@
   --fg: #e6e9ee;
   --fg-strong: #ffffff;
   --muted: #9aa3b2;
-  --faint: #77808f;
+  --faint: #8b94a3;
   --line: rgb(230 233 238 / 0.4);
   --line-soft: rgb(230 233 238 / 0.12);
   --grid: rgb(230 233 238 / 0.035);
@@ -366,5 +366,57 @@ html.js [data-reveal].is-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Print: recruiters print portfolios. Clean paper output, no chrome,
+   and — critically — force-reveal everything the scroll observer
+   hasn't reached yet, or unscrolled sections print blank.
+--------------------------------------------------------------------------- */
+@media print {
+  :root,
+  :root.dark {
+    --bg: #ffffff;
+    --bg-soft: #f3f3f3;
+    --card: #ffffff;
+    --fg: #000000;
+    --fg-strong: #000000;
+    --muted: #333333;
+    --faint: #555555;
+    --line: #000000;
+    --line-soft: #cccccc;
+    --grid: transparent;
+    --accent: #b34009;
+    --panel-bg: #ffffff;
+    --panel-fg: #000000;
+    --panel-muted: #333333;
+  }
+  header,
+  footer,
+  [data-scroll-progress],
+  [data-back-top],
+  .marquee {
+    display: none !important;
+  }
+  html.js [data-reveal],
+  html.js .anim-in,
+  html.js .mask-rise,
+  html.js [data-reveal] .mask-line {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  section {
+    border: none !important;
+  }
+  article {
+    break-inside: avoid;
+  }
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 10px;
+    color: #555555;
   }
 }

@@ -42,6 +42,19 @@ const links = [
     </nav>
 
     <div class="flex items-center gap-1">
+      <p
+        class="text-faint me-2 hidden items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase lg:flex"
+        dir="ltr"
+      >
+        <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60"
+          ></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+        </span>
+        AMM <span data-clock>--:--</span> · {t('header.open')}
+      </p>
+
       <ThemeToggle />
       <LangToggle />
 
@@ -98,4 +111,17 @@ const links = [
       a.addEventListener('click', () => menu.removeAttribute('open'))
     );
   });
+
+  // Live Amman time in the header status chip
+  const clocks = document.querySelectorAll('[data-clock]');
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Amman',
+    });
+    const tick = () => clocks.forEach((el) => (el.textContent = fmt.format(new Date())));
+    tick();
+    setInterval(tick, 30_000);
+  }
 </script>
