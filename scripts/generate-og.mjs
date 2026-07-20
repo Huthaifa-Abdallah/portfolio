@@ -8,7 +8,7 @@ const graphite = '#101318';
 const porcelain = '#e6e9ee';
 const muted = '#9aa3b2';
 const faint = '#77808f';
-const orange = '#ff5a1f';
+const orange = '#ff7038';
 const line = 'rgb(230,233,238)';
 
 const sans = `'Helvetica Neue', Helvetica, Arial, sans-serif`;
@@ -22,7 +22,7 @@ const svg = `
   <path d="M40 40 h26 M40 40 v26" stroke="${orange}" stroke-width="4" fill="none"/>
   <path d="M1160 590 h-26 M1160 590 v-26" stroke="${orange}" stroke-width="4" fill="none"/>
 
-  <text x="84" y="130" font-family=${JSON.stringify(sans)} font-size="20" letter-spacing="6" font-weight="700" fill="${faint}"><tspan fill="${orange}">//</tspan> HUTHIFA TABANJAH — PORTFOLIO</text>
+  <text x="84" y="130" font-family=${JSON.stringify(sans)} font-size="20" letter-spacing="6" font-weight="700" fill="${faint}"><tspan fill="${orange}">//</tspan> HUTHIFA TABNJA — PORTFOLIO</text>
 
   <text x="80" y="280" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="${porcelain}">AMAZON PAYMENTS</text>
   <text x="80" y="394" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="none" stroke="${orange}" stroke-width="3">INTERN.</text>

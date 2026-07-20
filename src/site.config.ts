@@ -2,7 +2,7 @@
  * Single source of truth for personal data used across the site.
  */
 export const SITE = {
-  name: 'Huthifa Tabanjah',
+  name: 'Huthifa Tabnja',
   firstName: 'Huthifa',
   role: 'Software Engineer',
   location: 'Amman, Jordan',

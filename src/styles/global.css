@@ -19,20 +19,21 @@
    Light = cream paper with ink type. One palette, two directions.
 --------------------------------------------------------------------------- */
 :root {
-  /* daylight (light): cool paper */
-  --bg: #eceef1;
-  --bg-soft: #e2e5e9;
-  --card: #f4f5f7;
-  --fg: #14171c;
+  /* drafting paper (light): warm, architectural */
+  --bg: #f5f3ee;
+  --bg-soft: #eae7df;
+  --card: #fbfaf6;
+  --fg: #171511;
   --fg-strong: #000000;
-  --muted: #4d5560;
-  --faint: #79828f;
-  --line: rgb(20 23 28 / 0.5);
-  --line-soft: rgb(20 23 28 / 0.15);
-  --accent: #cc3e00; /* signal orange, darkened for light bg */
-  --panel-bg: #e8490f;
-  --panel-fg: #14171c;
-  --panel-muted: #431c04;
+  --muted: #524d42;
+  --faint: #7d7668;
+  --line: rgb(23 21 17 / 0.5);
+  --line-soft: rgb(23 21 17 / 0.14);
+  --grid: rgb(23 21 17 / 0.045);
+  --accent: #c1440e; /* terracotta — AA on paper */
+  --panel-bg: #e0500e;
+  --panel-fg: #171511;
+  --panel-muted: #48200a;
 }
 :root.dark {
   /* graphite (dark, default) */
@@ -45,10 +46,27 @@
   --faint: #77808f;
   --line: rgb(230 233 238 / 0.4);
   --line-soft: rgb(230 233 238 / 0.12);
-  --accent: #ff5a1f; /* signal orange */
-  --panel-bg: #ff5a1f;
+  --grid: rgb(230 233 238 / 0.035);
+  --accent: #ff7038; /* flame — softened from #ff5a1f */
+  --panel-bg: #ff7038;
   --panel-fg: #14171c;
-  --panel-muted: #4b2004;
+  --panel-muted: #521f02;
+}
+
+/* Blueprint grid: full-page engineering-paper texture, both modes */
+body {
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Semantic utilities so components never repeat dark: variants */
@@ -171,25 +189,78 @@ html[lang='ar'] .display {
   }
 }
 
-/* Poster button: hairline border, inverts on hover */
+/* Poster buttons with a sweeping accent fill on hover */
+.btn-ghost,
+.btn-solid {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+.btn-ghost::after,
+.btn-solid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-ghost:hover::after,
+.btn-solid:hover::after {
+  transform: translateX(0);
+}
 .btn-ghost {
   border: 1px solid var(--line);
   color: var(--fg);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 .btn-ghost:hover {
-  background-color: var(--fg);
-  color: var(--bg);
+  color: #14171c;
+  border-color: var(--accent);
 }
 .btn-solid {
   background-color: var(--fg);
   color: var(--bg);
-  transition: background-color 0.2s ease;
+  transition: color 0.25s ease;
 }
 .btn-solid:hover {
-  background-color: var(--fg-strong);
+  color: #14171c;
+}
+
+/* Masked line reveal: text rises out of an overflow-hidden slot */
+html.js .mask-rise {
+  display: block;
+  transform: translateY(110%);
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  to {
+    transform: translateY(0);
+  }
+}
+/* Scroll-triggered variant: pairs with [data-reveal] + .is-visible */
+html.js [data-reveal] .mask-line {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js [data-reveal].is-visible .mask-line {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .mask-rise,
+  html.js [data-reveal] .mask-line {
+    transform: none;
+  }
+}
+
+/* Theme toggle crossfade (View Transitions API, progressive) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
 /* ---------------------------------------------------------------------------

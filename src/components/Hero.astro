@@ -56,21 +56,38 @@ const socials = [
 ---
 
 <section class="mx-auto w-full max-w-6xl px-4 pt-28 pb-14 sm:px-6 sm:pt-36">
-  <p class="anim-in text-faint font-mono text-xs tracking-[0.25em] uppercase" style="--d: 0ms">
-    <span class="text-accent" aria-hidden="true">//</span>
-    {t('hero.name')} — Portfolio
-  </p>
+  <div class="anim-in flex items-center gap-4" style="--d: 0ms">
+    <img
+      src="/avatar.webp"
+      alt={t('a11y.avatar')}
+      width="64"
+      height="64"
+      loading="eager"
+      fetchpriority="high"
+      class="border-line bg-soft h-14 w-14 border object-contain p-1"
+    />
+    <p class="text-faint font-mono text-xs tracking-[0.25em] uppercase">
+      <span class="text-accent" aria-hidden="true">//</span>
+      {t('hero.name')} — Portfolio
+    </p>
+  </div>
 
   <div class="mt-6 grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
     <h1 class="display text-fg text-[17vw] sm:text-7xl md:text-8xl lg:text-[6.2rem]">
-      <span class="anim-in block" style="--d: 80ms">
-        {t('hero.l1.pre')}<span class="outline-text">{t('hero.l1.hl')}</span>{t('hero.l1.post')}
+      <span class="block overflow-hidden">
+        <span class="mask-rise" style="--d: 80ms">
+          {t('hero.l1.pre')}<span class="outline-text">{t('hero.l1.hl')}</span>{t('hero.l1.post')}
+        </span>
       </span>
-      <span class="anim-in block" style="--d: 160ms">
-        {t('hero.l2.pre')}{t('hero.l2.hl')}{t('hero.l2.post')}
+      <span class="block overflow-hidden">
+        <span class="mask-rise" style="--d: 200ms">
+          {t('hero.l2.pre')}{t('hero.l2.hl')}{t('hero.l2.post')}
+        </span>
       </span>
-      <span class="anim-in text-faint block" style="--d: 240ms">
-        {t('hero.l3')}
+      <span class="block overflow-hidden">
+        <span class="mask-rise text-faint" style="--d: 320ms">
+          {t('hero.l3')}
+        </span>
       </span>
     </h1>
 

@@ -51,8 +51,13 @@ const t = useTranslations(lang);
 <script>
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      const flip = () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      };
+      // Smooth crossfade where supported; instant elsewhere
+      if (document.startViewTransition) document.startViewTransition(flip);
+      else flip();
     });
   });
 </script>

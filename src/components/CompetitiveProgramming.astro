@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Section from './Section.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { cpStats } from '../data/cp';
@@ -10,6 +11,10 @@ const stats = cpStats[lang];
 
 // Fetched once at build time; null until a handle is set in site.config.ts
 const cf = await getCodeforcesStats();
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 ---
 
 <Section id="cp" number="03" title={t('section.cp')}>
@@ -76,6 +81,61 @@ const cf = await getCodeforcesStats();
             </div>
           )}
         </dl>
+      </div>
+    )
+  }
+
+  {
+    posts.length > 0 && (
+      <div id="writing" data-reveal class="border-line tick mt-8 scroll-mt-24 border">
+        <div class="border-line-soft flex items-center justify-between border-b px-6 py-4">
+          <h3 class="text-fg font-mono text-xs font-bold tracking-[0.25em] uppercase">
+            <span aria-hidden="true" class="text-accent">
+              ▪
+            </span>{' '}
+            {t('cp.notes')}
+          </h3>
+        </div>
+        <ul class="divide-line-soft divide-y">
+          {posts.map((post) => (
+            <li lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+              <article class="group relative px-6 py-5">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <p class="text-faint font-mono text-xs">
+                    <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                      {post.data.pubDate.toLocaleDateString(
+                        post.data.lang === 'ar' ? 'ar-JO' : 'en-US',
+                        { year: 'numeric', month: 'long', day: 'numeric' }
+                      )}
+                    </time>
+                  </p>
+                  {post.data.lang !== lang && (
+                    <span class="border-line-soft text-faint border px-2 py-0.5 font-mono text-[10px] tracking-[0.15em] uppercase">
+                      {t('writing.inEnglish')}
+                    </span>
+                  )}
+                </div>
+                <h4 class="mt-2 text-lg leading-snug font-extrabold">
+                  <a
+                    href={`/writing/${post.id}/`}
+                    class="text-fg group-hover:text-strong transition-colors after:absolute after:inset-0 group-hover:underline group-hover:decoration-[var(--accent)] group-hover:decoration-2 group-hover:underline-offset-8"
+                  >
+                    {post.data.title}
+                  </a>
+                  <span
+                    aria-hidden="true"
+                    class="text-accent ms-2 inline-block transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    ↗
+                  </span>
+                </h4>
+                <p class="text-muted mt-2 max-w-prose text-sm leading-relaxed">
+                  {post.data.description}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
       </div>
     )
   }
