@@ -10,41 +10,50 @@ const entries = experience[lang];
 ---
 
 <Section id="experience" number="01" title={t('section.experience')}>
-  <ol class="space-y-14">
+  <ol class="relative space-y-14">
+    <span
+      aria-hidden="true"
+      class="absolute top-1 bottom-1 start-[5px] w-px bg-gradient-to-b from-amber-500/60 via-zinc-300 to-transparent dark:via-zinc-800"></span>
     {
       entries.map((entry) => (
-        <li data-reveal class="md:grid md:grid-cols-[170px_1fr] md:gap-8">
-          <div class="pt-0.5">
-            <p class="font-mono text-sm text-zinc-500">{entry.period}</p>
-            <p class="mt-1 hidden font-mono text-xs text-zinc-400 md:block dark:text-zinc-600">
-              {entry.location}
-            </p>
-          </div>
-          <div class="mt-2 md:mt-0">
-            <header class="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h3 class="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                {entry.role}
-              </h3>
-              {entry.current && (
-                <span class="rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent dark:border-accent-bright/25 dark:bg-accent-bright/10 dark:text-accent-bright">
-                  {t('exp.now')}
-                </span>
-              )}
-            </header>
-            <p class="mt-1 font-medium text-zinc-600 dark:text-zinc-400">{entry.org}</p>
-            <ul class="mt-4 space-y-2 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {entry.bullets.map((bullet) => (
-                <li class="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    class="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-accent/60 dark:bg-accent-bright/60"
-                  />
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-            {entry.showPaymentFlow && <PaymentFlow />}
-          </div>
+        <li data-reveal class="relative ps-9">
+          <span
+            aria-hidden="true"
+            class:list={[
+              'absolute start-0 top-1.5 h-[11px] w-[11px] rounded-full border-2',
+              entry.current
+                ? 'border-amber-500 bg-amber-500/30 shadow-[0_0_14px_rgb(245_158_11/0.55)]'
+                : 'border-zinc-400 bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-900',
+            ]}
+          />
+          <p class="font-mono text-sm text-zinc-500">
+            {entry.period}
+            <span class="mx-2 text-zinc-300 dark:text-zinc-700">·</span>
+            {entry.location}
+          </p>
+          <header class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 class="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              {entry.role}
+            </h3>
+            {entry.current && (
+              <span class="rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent dark:border-accent-bright/25 dark:bg-accent-bright/10 dark:text-accent-bright">
+                {t('exp.now')}
+              </span>
+            )}
+          </header>
+          <p class="mt-1 font-medium text-zinc-600 dark:text-zinc-400">{entry.org}</p>
+          <ul class="mt-4 space-y-2 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {entry.bullets.map((bullet) => (
+              <li class="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-accent/60 dark:bg-accent-bright/60"
+                />
+                {bullet}
+              </li>
+            ))}
+          </ul>
+          {entry.showPaymentFlow && <PaymentFlow />}
         </li>
       ))
     }

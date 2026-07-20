@@ -1,13 +1,13 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-/* Class-based dark mode: `.dark` on <html> */
+/* Class-based dark mode: `.dark` on <html> (dark is the default) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Single accent: amber. `accent` on light, `accent-bright` on dark. */
-  --color-accent: #b45309; /* amber-700 — 5.3:1 on white, AA for small text */
-  --color-accent-bright: #fbbf24; /* amber-400 — passes contrast on near-black */
+  /* Ember accent system: amber core, warm gradient edges */
+  --color-accent: #b45309; /* amber-700 — AA on light backgrounds */
+  --color-accent-bright: #fbbf24; /* amber-400 — AA on near-black */
 
   --font-sans:
     'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
@@ -22,11 +22,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Arabic pages get the Arabic-first font stack */
+/* Arabic pages get the Arabic-first font stack; never slant Arabic script */
 html[lang='ar'] body {
   font-family: var(--font-arabic);
 }
-/* Faux-italic looks wrong in Arabic script — never slant it */
 html[lang='ar'] .italic,
 html[lang='ar'] em,
 html[lang='ar'] i {
@@ -34,17 +33,15 @@ html[lang='ar'] i {
 }
 
 /* ---------------------------------------------------------------------------
-   Background scene: faint dot grid + a single warm glow behind the hero.
-   Fixed pseudo-layers → zero layout cost, GPU-cheap.
+   Scene: dot grid + two slow-drifting aurora blobs. Fixed layers, transform-
+   only animation (GPU-cheap), gradients pre-blurred by nature — no filter.
 --------------------------------------------------------------------------- */
 body {
-  --dot: rgb(63 63 70 / 0.16);
-  --glow: rgb(217 119 6 / 0.09);
+  --dot: rgb(63 63 70 / 0.14);
   position: relative;
 }
-:root.dark body {
-  --dot: rgb(244 244 245 / 0.055);
-  --glow: rgb(251 191 36 / 0.065);
+html.dark body {
+  --dot: rgb(244 244 245 / 0.05);
 }
 body::before {
   content: '';
@@ -52,27 +49,119 @@ body::before {
   inset: 0;
   z-index: -2;
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(to bottom, black, transparent 72%);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 72%);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 75%);
 }
-body::after {
-  content: '';
+
+.aurora {
   position: fixed;
-  z-index: -1;
-  top: -160px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(880px, 100vw);
-  height: 540px;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, var(--glow), transparent 65%);
+}
+.aurora span {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.aurora span:nth-child(1) {
+  top: -280px;
+  inset-inline-start: 8%;
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(circle, rgb(245 158 11 / 0.16), transparent 62%);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(2) {
+  top: -180px;
+  inset-inline-end: -6%;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgb(251 113 133 / 0.09), transparent 62%);
+  animation: drift 32s ease-in-out infinite alternate-reverse;
+}
+html:not(.dark) .aurora span:nth-child(1) {
+  background: radial-gradient(circle, rgb(217 119 6 / 0.1), transparent 62%);
+}
+html:not(.dark) .aurora span:nth-child(2) {
+  background: radial-gradient(circle, rgb(225 29 72 / 0.05), transparent 62%);
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, 7%, 0) scale(1.18);
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   Editorial serif highlight — the site's typographic signature.
-   In Arabic (no italic tradition) it becomes extra-bold instead.
+   Panels: glass cards. Spotlight: cursor-tracked radial highlight (set via
+   --mx/--my from a tiny pointermove handler).
 --------------------------------------------------------------------------- */
+.panel {
+  border: 1px solid rgb(228 228 231 / 0.9);
+  background: rgb(255 255 255 / 0.72);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+html.dark .panel {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.035);
+}
+.spot {
+  position: relative;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(217 119 6 / 0.07),
+    transparent 65%
+  );
+}
+html.dark .spot::before {
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(251 191 36 / 0.09),
+    transparent 65%
+  );
+}
+.spot:hover::before {
+  opacity: 1;
+}
+.spot:hover {
+  border-color: rgb(217 119 6 / 0.35);
+}
+html.dark .spot:hover {
+  border-color: rgb(251 191 36 / 0.28);
+}
+
+/* ---------------------------------------------------------------------------
+   Ember gradient text — the loud signature. Dark gets bright stops,
+   light gets deep stops (both AA against their backgrounds).
+--------------------------------------------------------------------------- */
+.text-ember {
+  background-image: linear-gradient(100deg, #b45309, #c2410c 50%, #be123c);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+html.dark .text-ember {
+  background-image: linear-gradient(100deg, #fbbf24, #fb923c 48%, #fb7185);
+}
+
+/* Editorial serif highlight; extra-bold instead of italic for Arabic */
 .serif-hl {
   font-family: var(--font-display);
   font-style: italic;
@@ -87,14 +176,60 @@ html[lang='ar'] .serif-hl {
 }
 
 /* ---------------------------------------------------------------------------
-   Motion: entrance animation (hero) + scroll reveals (sections).
-   Both are gated on html.js so a no-JS visit shows everything,
-   and both collapse instantly under prefers-reduced-motion.
+   Marquee (tech ticker): duplicated track, translate half its width.
+--------------------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Blinking terminal caret */
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1.1s step-end infinite;
+}
+
+/* Active nav link (scrollspy) */
+.nav-active {
+  color: var(--color-accent) !important;
+  background: rgb(217 119 6 / 0.08);
+}
+html.dark .nav-active {
+  color: var(--color-accent-bright) !important;
+  background: rgb(251 191 36 / 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion: entrance (hero) + scroll reveals. Gated on html.js so no-JS
+   visitors see everything; collapses under prefers-reduced-motion.
 --------------------------------------------------------------------------- */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -105,10 +240,9 @@ html.js .anim-in {
   animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0ms);
 }
-
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(18px);
   transition:
     opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -131,11 +265,13 @@ html.js [data-reveal].is-visible {
   color: white;
 }
 
-/* Visible, consistent keyboard focus everywhere */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 2px;
+}
+html.dark :focus-visible {
+  outline-color: var(--color-accent-bright);
 }
 
 @media (prefers-reduced-motion: reduce) {

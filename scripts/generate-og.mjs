@@ -17,19 +17,29 @@ const serif = `Georgia, 'Times New Roman', serif`;
 const svg = `
 <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
-      <stop offset="0%" stop-color="${amber400}" stop-opacity="0.13"/>
+    <radialGradient id="glow" cx="35%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="${amber400}" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="${amber400}" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="95%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ember" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
   </defs>
 
   <rect width="1200" height="630" fill="${zinc950}"/>
-  <rect width="1200" height="420" fill="url(#glow)"/>
+  <rect width="1200" height="460" fill="url(#glow)"/>
+  <rect width="1200" height="460" fill="url(#glow2)"/>
 
   <text x="80" y="135" font-family=${JSON.stringify(sans)} font-size="30" font-weight="700" fill="${amber400}">huthifa<tspan fill="${zinc400}">.</tspan></text>
 
-  <text x="78" y="300" font-family=${JSON.stringify(sans)} font-size="80" font-weight="700" fill="${zinc50}">Huthifa Tabanjah<tspan fill="${amber400}">.</tspan></text>
-  <text x="80" y="368" font-family=${JSON.stringify(sans)} font-size="31" fill="${zinc400}">Amazon <tspan font-family=${JSON.stringify(serif)} font-style="italic" fill="${amber400}">Payments</tspan> intern · Competitive programmer · Backend developer</text>
+  <text x="78" y="300" font-family=${JSON.stringify(sans)} font-size="80" font-weight="700" fill="${zinc50}">Huthifa Tabanjah<tspan fill="url(#ember)">.</tspan></text>
+  <text x="80" y="368" font-family=${JSON.stringify(sans)} font-size="31" fill="${zinc400}">Amazon <tspan font-family=${JSON.stringify(serif)} font-style="italic" fill="url(#ember)">Payments</tspan> intern · Competitive programmer · Backend developer</text>
 
   <!-- payment-flow motif -->
   <path d="M80 505 H 1120" stroke="${zinc700}" stroke-width="2" fill="none"/>
