@@ -22,12 +22,12 @@ const svg = `
   <path d="M40 40 h26 M40 40 v26" stroke="${orange}" stroke-width="4" fill="none"/>
   <path d="M1160 590 h-26 M1160 590 v-26" stroke="${orange}" stroke-width="4" fill="none"/>
 
-  <text x="84" y="130" font-family=${JSON.stringify(sans)} font-size="20" letter-spacing="6" font-weight="700" fill="${faint}"><tspan fill="${orange}">//</tspan> HUTHIFA TABNJA — PORTFOLIO</text>
+  <text x="84" y="130" font-family=${JSON.stringify(sans)} font-size="20" letter-spacing="6" font-weight="700" fill="${faint}"><tspan fill="${orange}">//</tspan> SOFTWARE ENGINEER — AMMAN, JORDAN</text>
 
-  <text x="80" y="280" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="${porcelain}">BACKEND</text>
-  <text x="80" y="394" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="none" stroke="${orange}" stroke-width="3">ENGINEER.</text>
+  <text x="80" y="280" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="${porcelain}">HUTHIFA</text>
+  <text x="80" y="394" font-family=${JSON.stringify(sans)} font-size="106" font-weight="900" letter-spacing="-2" fill="none" stroke="${orange}" stroke-width="3">TABNJA.</text>
 
-  <text x="84" y="454" font-family=${JSON.stringify(sans)} font-size="26" fill="${muted}">Trained in Amazon Payments · Competitive programmer · Amman, Jordan</text>
+  <text x="84" y="454" font-family=${JSON.stringify(sans)} font-size="26" fill="${muted}">Backend · Payments · Competitive Programming — trained at Amazon</text>
 
   <!-- nameplate -->
   <path d="M80 502 H 1120" stroke="${line}" stroke-opacity="0.18" stroke-width="1.5" fill="none"/>

@@ -58,35 +58,43 @@ const socials = [
 <section class="mx-auto w-full max-w-7xl px-4 pt-28 pb-14 sm:px-6 sm:pt-36">
   <p class="anim-in text-faint font-mono text-xs tracking-[0.25em] uppercase" style="--d: 0ms">
     <span class="text-accent" aria-hidden="true">//</span>
-    {t('hero.name')} — Portfolio
+    {t('hero.eyebrow')}
   </p>
 
-  <!-- Full-width poster headline: every line gets the whole row -->
-  <h1 class="display hero-h1 text-fg mt-8">
+  <!-- The name IS the brand -->
+  <h1 class="display hero-h1 text-fg mt-7">
     <span class="block overflow-hidden">
       <span class="mask-rise" style="--d: 80ms">
-        {t('hero.l1.pre')}<span class="outline-text">{t('hero.l1.hl')}</span>{t('hero.l1.post')}
-      </span>
-    </span>
-    <span class="block overflow-hidden">
-      <span class="mask-rise" style="--d: 200ms">
-        {t('hero.l2.pre')}{t('hero.l2.hl')}{t('hero.l2.post')}
-      </span>
-    </span>
-    <span class="block overflow-hidden">
-      <span class="mask-rise text-faint" style="--d: 320ms">
-        {t('hero.l3')}
+        {t('hero.first')}
+        <span class="outline-text">{t('hero.last')}</span><span class="text-accent">.</span>
       </span>
     </span>
   </h1>
 
+  <p class="anim-in text-fg mt-6 text-lg font-bold sm:text-xl" style="--d: 200ms">
+    {
+      t('hero.roles')
+        .split('·')
+        .map((role, i, arr) => (
+          <>
+            <span>{role.trim()}</span>
+            {i < arr.length - 1 && (
+              <span aria-hidden="true" class="text-accent mx-2.5">
+                ·
+              </span>
+            )}
+          </>
+        ))
+    }
+  </p>
+
   <!-- Sub + facts: text breathes on the left, data plate on the right -->
-  <div class="mt-14 grid items-start gap-10 lg:grid-cols-[1fr_430px]">
+  <div class="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_430px]">
     <div>
-      <p class="anim-in text-muted max-w-2xl text-lg leading-relaxed sm:text-xl" style="--d: 380ms">
+      <p class="anim-in text-muted max-w-2xl text-lg leading-relaxed sm:text-xl" style="--d: 300ms">
         {t('hero.sub')}
       </p>
-      <div class="anim-in mt-9 flex flex-wrap items-center gap-3" style="--d: 440ms">
+      <div class="anim-in mt-9 flex flex-wrap items-center gap-3" style="--d: 380ms">
         <a
           href="#projects"
           data-magnetic class="btn-solid px-8 py-4 text-xs font-bold tracking-[0.18em] uppercase"

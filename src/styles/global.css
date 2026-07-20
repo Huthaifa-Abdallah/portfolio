@@ -208,12 +208,12 @@ html[lang='ar'] .display {
   line-height: 1.18;
 }
 
-/* Hero headline sizing: fluid, wide, never cramped */
+/* Hero headline sizing: the name is the brand — large but composed */
 .hero-h1 {
-  font-size: clamp(2.6rem, 9.5vw, 7.5rem);
+  font-size: clamp(2.9rem, 8vw, 6.25rem);
 }
 html[lang='ar'] .hero-h1 {
-  font-size: clamp(2.1rem, 8vw, 5.6rem);
+  font-size: clamp(2.4rem, 7vw, 5rem);
 }
 
 /* Poster trick: hollow outlined word inside a solid headline */
