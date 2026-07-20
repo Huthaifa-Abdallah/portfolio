@@ -132,6 +132,14 @@ body::before {
   width: 12px;
   height: 12px;
   pointer-events: none;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+}
+.tick:hover::before,
+.tick:hover::after {
+  width: 22px;
+  height: 22px;
 }
 .tick::before {
   top: -1px;
@@ -144,6 +152,26 @@ body::before {
   inset-inline-end: -1px;
   border-bottom: 2px solid var(--accent);
   border-inline-end: 2px solid var(--accent);
+}
+
+/* Cursor spotlight: gold radial that follows the pointer.
+   --mx/--my are set by the tilt handler. */
+.glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 70%
+  );
+}
+.glow:hover::before {
+  opacity: 1;
 }
 
 html {

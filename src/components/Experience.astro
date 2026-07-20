@@ -22,12 +22,13 @@ const rest = entries.filter((e) => !(e.current && e.tags));
     featured.map((entry) => (
       <article
         data-reveal
-        class="border-line tick bg-card relative overflow-hidden border p-6 sm:p-10"
+        data-tilt="1.5"
+        class="glow border-line tick bg-card relative overflow-hidden border p-6 transition-colors duration-300 hover:border-[color-mix(in_srgb,var(--accent)_55%,transparent)] sm:p-10"
       >
         <span
           aria-hidden="true"
-          class="display pointer-events-none absolute -top-4 end-4 text-[110px] select-none"
-          style="color: var(--line-soft)"
+          data-depth="12"
+          class="display pointer-events-none absolute -top-4 end-4 text-[110px] text-(--line-soft) transition-colors duration-500 select-none"
         >
           01
         </span>
@@ -51,10 +52,11 @@ const rest = entries.filter((e) => !(e.current && e.tags));
 
           <ul class="text-muted mt-7 grid gap-x-10 gap-y-3 text-[15px] leading-relaxed sm:grid-cols-2">
             {entry.bullets.map((bullet) => (
-              <li class="flex gap-3">
-                <span aria-hidden="true" class="text-accent mt-px select-none">
-                  —
-                </span>
+              <li class="group/item flex gap-3">
+                <span
+                  aria-hidden="true"
+                  class="bg-accent/70 group-hover/item:bg-accent mt-[0.7em] h-[2px] w-4 shrink-0 transition-all duration-300 group-hover/item:w-8"
+                />
                 {bullet}
               </li>
             ))}
@@ -63,7 +65,7 @@ const rest = entries.filter((e) => !(e.current && e.tags));
           {entry.tags && (
             <ul class="mt-8 flex flex-wrap gap-2">
               {entry.tags.map((tag) => (
-                <li class="border-line-soft bg-soft text-muted border px-3 py-1 font-mono text-xs">
+                <li class="border-line-soft bg-soft text-muted hover:text-fg border px-3 py-1 font-mono text-xs transition-colors duration-300 hover:border-[color-mix(in_srgb,var(--accent)_60%,transparent)]">
                   {tag}
                 </li>
               ))}
@@ -79,10 +81,10 @@ const rest = entries.filter((e) => !(e.current && e.tags));
     {
       rest.map((entry, i) => (
         <li data-reveal style={`--reveal-delay: ${i * 60}ms`}>
-          <article class="grid gap-3 py-8 md:grid-cols-[64px_1fr_auto] md:gap-8">
+          <article class="group grid gap-3 py-8 transition-all duration-300 hover:ps-3 md:grid-cols-[64px_1fr_auto] md:gap-8">
             <span
               aria-hidden="true"
-              class="display text-faint hidden pt-1 text-2xl opacity-50 select-none md:block"
+              class="display text-faint hidden pt-1 text-2xl opacity-50 transition-all duration-300 select-none group-hover:text-(--accent) group-hover:opacity-90 md:block"
             >
               0{i + 2}
             </span>
@@ -91,10 +93,11 @@ const rest = entries.filter((e) => !(e.current && e.tags));
               <p class="text-muted mt-1.5 font-semibold">{entry.org}</p>
               <ul class="text-muted mt-4 space-y-2 text-[15px] leading-relaxed">
                 {entry.bullets.map((bullet) => (
-                  <li class="flex gap-3">
-                    <span aria-hidden="true" class="text-accent mt-px select-none">
-                      —
-                    </span>
+                  <li class="group/item flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="bg-accent/70 group-hover/item:bg-accent mt-[0.7em] h-[2px] w-4 shrink-0 transition-all duration-300 group-hover/item:w-8"
+                    />
                     {bullet}
                   </li>
                 ))}

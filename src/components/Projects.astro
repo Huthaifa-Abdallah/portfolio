@@ -15,19 +15,19 @@ const items = projects[lang];
   subtitle={t('section.projects.sub')}
   count={String(items.length).padStart(2, '0')}
 >
-  <div class="border-line divide-line-soft divide-y border">
+  <div class="space-y-7">
     {
       items.map((project, i) => (
         <article
           data-reveal
-          data-tilt
+          data-tilt="2.5"
           style={`--reveal-delay: ${i * 70}ms`}
-          class="group hover:bg-card relative overflow-hidden p-6 transition-colors sm:p-10"
+          class="glow group border-line hover:bg-card relative overflow-hidden border p-6 transition-all duration-300 hover:border-[color-mix(in_srgb,var(--accent)_55%,transparent)] sm:p-10"
         >
           <span
             aria-hidden="true"
-            class="display text-line-soft pointer-events-none absolute -top-2 end-4 text-[90px] opacity-60 select-none"
-            style="color: var(--line-soft)"
+            data-depth="16"
+            class="display pointer-events-none absolute -top-2 end-4 text-[90px] text-(--line-soft) transition-colors duration-500 select-none group-hover:text-(--accent) group-hover:opacity-30"
           >
             0{i + 1}
           </span>
@@ -39,23 +39,20 @@ const items = projects[lang];
 
           <dl class="relative mt-7 grid gap-6 text-[15px] leading-relaxed md:grid-cols-3">
             <div>
-              <dt class="text-faint border-line-soft border-b pb-2 font-mono text-[11px] tracking-[0.25em] uppercase">
-                <span aria-hidden="true" class="text-accent">▪</span> 
-                {t('project.problem')}
+              <dt class="text-faint border-line-soft border-b pb-2 font-mono text-[11px] tracking-[0.25em] uppercase transition-colors duration-500 group-hover:border-[color-mix(in_srgb,var(--accent)_45%,transparent)]">
+                <span aria-hidden="true" class="text-accent">▪</span> {t('project.problem')}
               </dt>
               <dd class="text-muted mt-3">{project.problem}</dd>
             </div>
             <div>
-              <dt class="text-faint border-line-soft border-b pb-2 font-mono text-[11px] tracking-[0.25em] uppercase">
-                <span aria-hidden="true" class="text-accent">▪</span> 
-                {t('project.approach')}
+              <dt class="text-faint border-line-soft border-b pb-2 font-mono text-[11px] tracking-[0.25em] uppercase transition-colors duration-500 group-hover:border-[color-mix(in_srgb,var(--accent)_45%,transparent)]">
+                <span aria-hidden="true" class="text-accent">▪</span> {t('project.approach')}
               </dt>
               <dd class="text-muted mt-3">{project.approach}</dd>
             </div>
             <div>
-              <dt class="text-faint border-line-soft border-b pb-2 font-mono text-[11px] tracking-[0.25em] uppercase">
-                <span aria-hidden="true" class="text-accent">▪</span> 
-                {t('project.outcome')}
+              <dt class="text-faint border-line-soft border-b pb-2 font-mono text-[11px] tracking-[0.25em] uppercase transition-colors duration-500 group-hover:border-[color-mix(in_srgb,var(--accent)_45%,transparent)]">
+                <span aria-hidden="true" class="text-accent">▪</span> {t('project.outcome')}
               </dt>
               <dd class="text-muted mt-3">{project.outcome}</dd>
             </div>
@@ -64,7 +61,7 @@ const items = projects[lang];
           <footer class="relative mt-8 flex flex-wrap items-center justify-between gap-4">
             <ul class="flex flex-wrap gap-2" aria-label={t('project.stack')}>
               {project.stack.map((tech) => (
-                <li class="border-line-soft text-muted border px-2.5 py-1 font-mono text-xs">
+                <li class="border-line-soft text-muted hover:text-fg border px-2.5 py-1 font-mono text-xs transition-colors duration-300 hover:border-[color-mix(in_srgb,var(--accent)_60%,transparent)]">
                   {tech}
                 </li>
               ))}
@@ -73,7 +70,8 @@ const items = projects[lang];
               href={project.link}
               target="_blank"
               rel="noopener"
-              class="text-fg hover:text-strong text-xs font-bold tracking-[0.18em] uppercase underline decoration-[var(--accent)] decoration-2 underline-offset-8"
+              data-magnetic
+              class="btn-ghost relative px-5 py-2.5 text-[11px] font-bold tracking-[0.18em] uppercase"
             >
               {t('project.viewOnGithub')} ↗
             </a>

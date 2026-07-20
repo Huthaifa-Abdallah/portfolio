@@ -155,14 +155,23 @@ const ogImage = new URL('/og.png', Astro.site);
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (fine && !reduce) {
         document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+          const amp = parseFloat(el.dataset.tilt || '') || 4;
+          const depths = el.querySelectorAll<HTMLElement>('[data-depth]');
           el.addEventListener('pointermove', (e) => {
             const r = el.getBoundingClientRect();
-            const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
-            const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
-            el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `perspective(900px) rotateX(${(-py * amp).toFixed(2)}deg) rotateY(${(px * amp).toFixed(2)}deg)`;
+            el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            el.style.setProperty('--my', `${e.clientY - r.top}px`);
+            depths.forEach((d) => {
+              const f = parseFloat(d.dataset.depth || '') || 10;
+              d.style.translate = `${(-px * f).toFixed(1)}px ${(-py * f).toFixed(1)}px`;
+            });
           });
           el.addEventListener('pointerleave', () => {
             el.style.transform = '';
+            depths.forEach((d) => (d.style.translate = ''));
           });
         });
         document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
