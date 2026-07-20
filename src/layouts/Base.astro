@@ -45,8 +45,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="preload" as="font" type="font/woff2" href={manropeWoff2} crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eceef1" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101318" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ec" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f0d" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -117,6 +117,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <button
       type="button"
       data-back-top
+      data-magnetic
       aria-label={t('a11y.backTop')}
       class="border-line bg-base/90 text-fg hover:border-accent hover:text-accent pointer-events-none fixed bottom-6 end-6 z-40 flex h-11 w-11 cursor-pointer items-center justify-center border font-mono text-lg opacity-0 backdrop-blur-sm transition-all duration-300"
     >
@@ -147,6 +148,35 @@ const ogImage = new URL('/og.png', Astro.site);
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       });
+
+      // Semi-interactive layer: 3D tilt + magnetic pull.
+      // Only for mouse/trackpad users who haven't asked for less motion.
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (fine && !reduce) {
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
+            el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          });
+        });
+        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width / 2) * 0.22;
+            const y = (e.clientY - r.top - r.height / 2) * 0.32;
+            el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          });
+        });
+      }
 
       // Scroll reveals: one observer for the whole page
       const io = new IntersectionObserver(

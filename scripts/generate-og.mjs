@@ -4,12 +4,12 @@
  */
 import sharp from 'sharp';
 
-const graphite = '#101318';
-const porcelain = '#e6e9ee';
-const muted = '#9aa3b2';
-const faint = '#77808f';
-const orange = '#ff7038';
-const line = 'rgb(230,233,238)';
+const graphite = '#0b0f0d';
+const porcelain = '#e8ece8';
+const muted = '#9caba0';
+const faint = '#8a9a8e';
+const orange = '#d9b36c';
+const line = 'rgb(232,236,232)';
 
 const sans = `'Helvetica Neue', Helvetica, Arial, sans-serif`;
 

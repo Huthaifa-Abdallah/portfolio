@@ -19,38 +19,38 @@
    Light = cream paper with ink type. One palette, two directions.
 --------------------------------------------------------------------------- */
 :root {
-  /* drafting paper (light): warm, architectural */
-  --bg: #f5f3ee;
-  --bg-soft: #eae7df;
-  --card: #fbfaf6;
-  --fg: #171511;
+  /* gallery paper (light): warm ivory, bronze accent */
+  --bg: #f4f2ec;
+  --bg-soft: #e9e7dd;
+  --card: #faf9f4;
+  --fg: #131711;
   --fg-strong: #000000;
-  --muted: #524d42;
-  --faint: #6e6759;
-  --line: rgb(23 21 17 / 0.5);
-  --line-soft: rgb(23 21 17 / 0.14);
-  --grid: rgb(23 21 17 / 0.045);
-  --accent: #c1440e; /* terracotta — AA on paper */
-  --panel-bg: #e0500e;
-  --panel-fg: #171511;
-  --panel-muted: #48200a;
+  --muted: #4c544a;
+  --faint: #636c5c;
+  --line: rgb(19 23 17 / 0.5);
+  --line-soft: rgb(19 23 17 / 0.14);
+  --grid: rgb(19 23 17 / 0.045);
+  --accent: #8a6a1f; /* antique bronze — AA on ivory */
+  --panel-bg: #caa155;
+  --panel-fg: #131711;
+  --panel-muted: #493a15;
 }
 :root.dark {
-  /* graphite (dark, default) */
-  --bg: #101318;
-  --bg-soft: #161a21;
-  --card: #14181f;
-  --fg: #e6e9ee;
+  /* vault (dark, default): green-black, champagne gold */
+  --bg: #0b0f0d;
+  --bg-soft: #111613;
+  --card: #0f1411;
+  --fg: #e8ece8;
   --fg-strong: #ffffff;
-  --muted: #9aa3b2;
-  --faint: #8b94a3;
-  --line: rgb(230 233 238 / 0.4);
-  --line-soft: rgb(230 233 238 / 0.12);
-  --grid: rgb(230 233 238 / 0.035);
-  --accent: #ff7038; /* flame — softened from #ff5a1f */
-  --panel-bg: #ff7038;
-  --panel-fg: #14171c;
-  --panel-muted: #521f02;
+  --muted: #9caba0;
+  --faint: #8a9a8e;
+  --line: rgb(232 236 232 / 0.4);
+  --line-soft: rgb(232 236 232 / 0.12);
+  --grid: rgb(232 236 232 / 0.035);
+  --accent: #d9b36c; /* champagne gold */
+  --panel-bg: #d9b36c;
+  --panel-fg: #131711;
+  --panel-muted: #4a3c1c;
 }
 
 /* Blueprint grid: full-page engineering-paper texture, both modes */
@@ -230,7 +230,7 @@ html[lang='ar'] .hero-h1 {
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 .btn-ghost:hover {
-  color: #14171c;
+  color: #131711;
   border-color: var(--accent);
 }
 .btn-solid {
@@ -239,7 +239,7 @@ html[lang='ar'] .hero-h1 {
   transition: color 0.25s ease;
 }
 .btn-solid:hover {
-  color: #14171c;
+  color: #131711;
 }
 
 /* Masked line reveal: text rises out of an overflow-hidden slot */
@@ -299,13 +299,48 @@ html.js [data-reveal].is-visible .mask-line {
   }
 }
 
-/* Active nav link (scrollspy) */
+/* Nav links: animated gold underline, doubles as scrollspy state */
+.navline {
+  position: relative;
+}
+.navline::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -5px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir='rtl'] .navline::after {
+  transform-origin: 100% 50%;
+}
+.navline:hover::after,
+.navline.nav-active::after {
+  transform: scaleX(1);
+}
 .nav-active {
   color: var(--fg-strong) !important;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
+}
+
+/* Semi-interactive elements: 3D tilt cards + magnetic buttons.
+   Both driven by pointer scripts, gated to fine pointers, and
+   flattened for reduced motion. */
+[data-tilt] {
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+[data-magnetic] {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt],
+  [data-magnetic] {
+    transform: none !important;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -387,7 +422,7 @@ html.js [data-reveal].is-visible {
     --line: #000000;
     --line-soft: #cccccc;
     --grid: transparent;
-    --accent: #b34009;
+    --accent: #8a6a1f;
     --panel-bg: #ffffff;
     --panel-fg: #000000;
     --panel-muted: #333333;

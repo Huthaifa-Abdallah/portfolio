@@ -23,16 +23,17 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
       stats.map((stat, i) => (
         <div
           data-reveal
+          data-tilt
           style={`--reveal-delay: ${i * 70}ms`}
           class:list={[
-            'border-line-soft p-7 sm:p-9',
+            'group border-line-soft p-7 sm:p-9',
             i < 2 ? 'sm:border-b' : '',
             i % 2 === 0 ? 'sm:border-e' : '',
             i > 0 ? 'border-t sm:border-t-0' : '',
             i >= 2 ? 'sm:border-t-0' : '',
           ]}
         >
-          <dd class="display text-accent order-first text-6xl tabular-nums sm:text-7xl">
+          <dd class="display text-accent order-first text-6xl tabular-nums transition-transform duration-300 group-hover:scale-[1.04] sm:text-7xl">
             {stat.value}
           </dd>
           <dt class="text-fg mt-4 text-sm font-bold">{stat.label}</dt>
