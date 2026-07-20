@@ -1,0 +1,12 @@
+---
+import Section from './Section.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Section id="contact" title={t('section.contact')}>
+  <!-- Built in step 9: email CTA + CV download + GitHub/LinkedIn -->
+  <p class="text-sm text-zinc-400 dark:text-zinc-600">…</p>
+</Section>

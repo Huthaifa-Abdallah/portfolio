@@ -1,0 +1,12 @@
+---
+import Section from './Section.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Section id="experience" title={t('section.experience')}>
+  <!-- Built in the next step: Amazon internship entry + IEEE/ACM roles + payment-flow signature element -->
+  <p class="text-sm text-zinc-400 dark:text-zinc-600">…</p>
+</Section>

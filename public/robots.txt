@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: update host when the final domain is decided
+Sitemap: https://huthifa.vercel.app/sitemap-index.xml

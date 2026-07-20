@@ -1,0 +1,12 @@
+---
+import Section from './Section.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Section id="cp" title={t('section.cp')}>
+  <!-- Built in step 8: JCPC top 25, IEEE Cup 3rd, 600+ solved; live CF card gated on SITE.codeforcesHandle -->
+  <p class="text-sm text-zinc-400 dark:text-zinc-600">…</p>
+</Section>

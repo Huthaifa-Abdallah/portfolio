@@ -1,0 +1,78 @@
+export const languages = {
+  en: 'English',
+  ar: 'العربية',
+} as const;
+
+export const defaultLang = 'en' as const;
+
+export const ui = {
+  en: {
+    'site.title': 'Huthifa Tabanjah — Software Engineer',
+    'site.description':
+      'Software development intern at Amazon (Payments), competitive programmer, and backend developer. I build systems where correctness is non-negotiable.',
+    'nav.skipToContent': 'Skip to content',
+    'nav.experience': 'Experience',
+    'nav.projects': 'Projects',
+    'nav.cp': 'Competitive Programming',
+    'nav.writing': 'Writing',
+    'nav.contact': 'Contact',
+    'nav.menu': 'Menu',
+    'theme.toggle': 'Toggle dark mode',
+    'lang.switch': 'العربية',
+    'lang.switchHreflang': 'ar',
+    'hero.eyebrow': "Hi, I'm Huthifa Tabanjah.",
+    'hero.headline.1': 'Amazon Payments intern.',
+    'hero.headline.2': 'Competitive programmer.',
+    'hero.headline.3': 'CS student.',
+    'hero.sub':
+      'I like problems where correctness is non-negotiable — a production payment flow, or a contest problem with one hidden edge case.',
+    'hero.cta.projects': 'See my work',
+    'hero.cta.cv': 'Download CV',
+    'section.experience': 'Experience',
+    'section.projects': 'Projects',
+    'section.cp': 'Competitive Programming',
+    'section.writing': 'Writing',
+    'section.contact': 'Contact',
+    'footer.builtWith': 'Built with Astro + Tailwind. No trackers.',
+    'footer.rights': 'Huthifa Tabanjah',
+    'a11y.github': 'GitHub profile',
+    'a11y.linkedin': 'LinkedIn profile',
+    'a11y.email': 'Send me an email',
+  },
+  ar: {
+    'site.title': 'حذيفة طبنجة — مهندس برمجيات',
+    'site.description':
+      'متدرّب تطوير برمجيات في Amazon (قسم المدفوعات)، ومبرمج تنافسي، ومطوّر أنظمة خلفية. أبني أنظمة لا تحتمل الخطأ.',
+    'nav.skipToContent': 'تخطَّ إلى المحتوى',
+    'nav.experience': 'الخبرة',
+    'nav.projects': 'المشاريع',
+    'nav.cp': 'البرمجة التنافسية',
+    'nav.writing': 'كتابات',
+    'nav.contact': 'تواصل',
+    'nav.menu': 'القائمة',
+    'theme.toggle': 'تبديل الوضع الداكن',
+    'lang.switch': 'English',
+    'lang.switchHreflang': 'en',
+    'hero.eyebrow': 'أهلًا، أنا حذيفة طبنجة.',
+    'hero.headline.1': 'متدرّب في Amazon Payments.',
+    'hero.headline.2': 'مبرمج تنافسي.',
+    'hero.headline.3': 'طالب علوم حاسوب.',
+    'hero.sub':
+      'أنجذب إلى المسائل التي لا تحتمل الخطأ — تدفّق دفع في بيئة الإنتاج، أو مسألة برمجية تُخفي حالة حدّية واحدة.',
+    'hero.cta.projects': 'استعرض أعمالي',
+    'hero.cta.cv': 'حمّل السيرة الذاتية',
+    'section.experience': 'الخبرة',
+    'section.projects': 'المشاريع',
+    'section.cp': 'البرمجة التنافسية',
+    'section.writing': 'كتابات',
+    'section.contact': 'تواصل',
+    'footer.builtWith': 'بُني بـ Astro و Tailwind. بلا مُتتبِّعات.',
+    'footer.rights': 'حذيفة طبنجة',
+    'a11y.github': 'حسابي على GitHub',
+    'a11y.linkedin': 'حسابي على LinkedIn',
+    'a11y.email': 'راسلني عبر البريد',
+  },
+} as const;
+
+export type Lang = keyof typeof ui;
+export type UiKey = keyof (typeof ui)[typeof defaultLang];

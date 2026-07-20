@@ -1,0 +1,12 @@
+---
+import Section from './Section.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Section id="projects" title={t('section.projects')}>
+  <!-- Built in step 7: IEEE CS UJ backend, e-commerce app, C++ banking system -->
+  <p class="text-sm text-zinc-400 dark:text-zinc-600">…</p>
+</Section>
