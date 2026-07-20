@@ -19,34 +19,36 @@
    Light = cream paper with ink type. One palette, two directions.
 --------------------------------------------------------------------------- */
 :root {
-  /* paper (light) */
-  --bg: #f0e6cf;
-  --bg-soft: #e9dcbd;
-  --card: #f5edda;
-  --fg: #191816;
+  /* daylight (light): cool paper */
+  --bg: #eceef1;
+  --bg-soft: #e2e5e9;
+  --card: #f4f5f7;
+  --fg: #14171c;
   --fg-strong: #000000;
-  --muted: #5f594c;
-  --faint: #837b69;
-  --line: rgb(25 24 22 / 0.5);
-  --line-soft: rgb(25 24 22 / 0.16);
-  --panel-bg: #161615;
-  --panel-fg: #f2e3c4;
-  --panel-muted: #a99d88;
+  --muted: #4d5560;
+  --faint: #79828f;
+  --line: rgb(20 23 28 / 0.5);
+  --line-soft: rgb(20 23 28 / 0.15);
+  --accent: #cc3e00; /* signal orange, darkened for light bg */
+  --panel-bg: #e8490f;
+  --panel-fg: #14171c;
+  --panel-muted: #431c04;
 }
 :root.dark {
-  /* ink (dark) */
-  --bg: #161615;
-  --bg-soft: #1e1d1b;
-  --card: #1b1a18;
-  --fg: #f2e3c4;
-  --fg-strong: #f9efd9;
-  --muted: #a99d88;
-  --faint: #8d8470;
-  --line: rgb(242 227 196 / 0.45);
-  --line-soft: rgb(242 227 196 / 0.14);
-  --panel-bg: #ead9b7;
-  --panel-fg: #191816;
-  --panel-muted: #5c5546;
+  /* graphite (dark, default) */
+  --bg: #101318;
+  --bg-soft: #161a21;
+  --card: #14181f;
+  --fg: #e6e9ee;
+  --fg-strong: #ffffff;
+  --muted: #9aa3b2;
+  --faint: #77808f;
+  --line: rgb(230 233 238 / 0.4);
+  --line-soft: rgb(230 233 238 / 0.12);
+  --accent: #ff5a1f; /* signal orange */
+  --panel-bg: #ff5a1f;
+  --panel-fg: #14171c;
+  --panel-muted: #4b2004;
 }
 
 /* Semantic utilities so components never repeat dark: variants */
@@ -86,10 +88,44 @@
 @utility text-panel-muted {
   color: var(--panel-muted);
 }
+@utility text-accent {
+  color: var(--accent);
+}
+@utility bg-accent {
+  background-color: var(--accent);
+}
+@utility border-accent {
+  border-color: var(--accent);
+}
 @utility divide-line-soft {
   & > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--line-soft);
   }
+}
+
+/* Signature detail: technical-drawing registration ticks on panel corners */
+.tick {
+  position: relative;
+}
+.tick::before,
+.tick::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.tick::before {
+  top: -1px;
+  inset-inline-start: -1px;
+  border-top: 2px solid var(--accent);
+  border-inline-start: 2px solid var(--accent);
+}
+.tick::after {
+  bottom: -1px;
+  inset-inline-end: -1px;
+  border-bottom: 2px solid var(--accent);
+  border-inline-end: 2px solid var(--accent);
 }
 
 html {
@@ -126,12 +162,12 @@ html[lang='ar'] .display {
 
 /* Poster trick: hollow outlined word inside a solid headline */
 .outline-text {
-  -webkit-text-stroke: 2px var(--fg);
+  -webkit-text-stroke: 2px var(--accent);
   color: transparent;
 }
 @supports not (-webkit-text-stroke: 1px black) {
   .outline-text {
-    color: var(--fg);
+    color: var(--accent);
   }
 }
 
@@ -182,8 +218,9 @@ html[lang='ar'] .display {
 .nav-active {
   color: var(--fg-strong) !important;
   text-decoration: underline;
+  text-decoration-color: var(--accent);
   text-underline-offset: 6px;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -225,12 +262,12 @@ html.js [data-reveal].is-visible {
 }
 
 ::selection {
-  background-color: var(--fg);
-  color: var(--bg);
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--fg);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

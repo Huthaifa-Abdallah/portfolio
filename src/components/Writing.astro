@@ -43,13 +43,13 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
               <h3 class="mt-3 text-xl leading-snug font-extrabold sm:text-2xl">
                 <a
                   href={`/writing/${post.id}/`}
-                  class="text-fg group-hover:text-strong transition-colors after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-8"
+                  class="text-fg group-hover:text-strong transition-colors after:absolute after:inset-0 group-hover:underline group-hover:decoration-[var(--accent)] group-hover:decoration-2 group-hover:underline-offset-8"
                 >
                   {post.data.title}
                 </a>
                 <span
                   aria-hidden="true"
-                  class="text-faint ms-2 inline-block transition-transform duration-300 group-hover:translate-x-1"
+                  class="text-accent ms-2 inline-block transition-transform duration-300 group-hover:translate-x-1"
                 >
                   ↗
                 </span>

@@ -1,6 +1,5 @@
 ---
 import Section from './Section.astro';
-import PaymentFlow from './PaymentFlow.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { experience } from '../data/experience';
 
@@ -18,10 +17,10 @@ const entries = experience[lang];
             <p class="text-muted font-mono text-sm">{entry.period}</p>
             <p class="text-faint mt-1 font-mono text-xs">{entry.location}</p>
             {entry.current && (
-              <span class="border-line text-fg mt-3 inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase">
+              <span class="border-accent text-accent mt-3 inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase">
                 <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--fg)] opacity-50" />
-                  <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--fg)]" />
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60" />
+                  <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 </span>
                 {t('exp.now')}
               </span>
@@ -33,14 +32,13 @@ const entries = experience[lang];
             <ul class="text-muted mt-5 space-y-2.5 text-[15px] leading-relaxed">
               {entry.bullets.map((bullet) => (
                 <li class="flex gap-3">
-                  <span aria-hidden="true" class="text-faint mt-px select-none">
+                  <span aria-hidden="true" class="text-accent mt-px select-none">
                     —
                   </span>
                   {bullet}
                 </li>
               ))}
             </ul>
-            {entry.showPaymentFlow && <PaymentFlow />}
           </div>
         </li>
       ))

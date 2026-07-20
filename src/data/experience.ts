@@ -8,8 +8,6 @@ export interface ExperienceEntry {
   bullets: string[];
   /** Highlights the timeline marker with the accent color. */
   current?: boolean;
-  /** Renders the interactive payment-flow diagram under this entry. */
-  showPaymentFlow?: boolean;
 }
 
 /**
@@ -24,7 +22,6 @@ export const experience: Record<Lang, ExperienceEntry[]> = {
       period: 'Apr 2026 – Present',
       location: 'Amman, Jordan',
       current: true,
-      showPaymentFlow: true,
       bullets: [
         'Contribute production code to payment-processing systems that handle real customer transactions.',
         'Ship changes behind feature flags with gradual, monitored rollouts.',
@@ -60,7 +57,6 @@ export const experience: Record<Lang, ExperienceEntry[]> = {
       period: 'نيسان 2026 – الآن',
       location: 'عمّان، الأردن',
       current: true,
-      showPaymentFlow: true,
       bullets: [
         'أكتب كودًا إنتاجيًا في أنظمة معالجة المدفوعات التي تتعامل مع معاملات حقيقية للعملاء.',
         'أُطلق التغييرات خلف feature flags بطرحٍ تدريجيّ مُراقَب.',
