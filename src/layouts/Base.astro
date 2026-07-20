@@ -62,6 +62,7 @@ const ogImage = new URL('/og.png', Astro.site);
 
     <!-- Structured data: who this site belongs to -->
     <script
+      is:inline
       type="application/ld+json"
       set:html={JSON.stringify({
         '@context': 'https://schema.org',

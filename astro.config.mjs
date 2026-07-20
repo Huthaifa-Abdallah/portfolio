@@ -25,6 +25,8 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    // Cast: @tailwindcss/vite ships its own vite types which clash with
+    // Astro's bundled copy. Runtime behavior is unaffected.
+    plugins: [/** @type {any} */ (tailwindcss())],
   },
 });
