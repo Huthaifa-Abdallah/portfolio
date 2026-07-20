@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# TODO: update host when the final domain is decided
-Sitemap: https://huthifa.vercel.app/sitemap-index.xml
+# Update host if you move to a custom domain
+Sitemap: https://portfolio-blond-five-j4jvxe43cb.vercel.app/sitemap-index.xml

@@ -3,9 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// TODO: replace with your custom domain once you own one,
-// or with the real Vercel/GitHub Pages URL after first deploy.
-const SITE_URL = 'https://huthifa.vercel.app';
+// Production URL (Vercel). Replace when you buy a custom domain.
+const SITE_URL = 'https://portfolio-blond-five-j4jvxe43cb.vercel.app';
 
 export default defineConfig({
   site: SITE_URL,
