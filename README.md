@@ -1,6 +1,23 @@
-# huthifa.dev — personal portfolio
+# Personal Portfolio · Huthaifa Abdallah
 
 Static portfolio site for Huthifa Tabanjah. Built with [Astro](https://astro.build) + [Tailwind CSS v4](https://tailwindcss.com). English + Arabic (RTL), dark/light mode, zero client-side frameworks.
+
+## Highlights
+
+- English and Arabic pages with right-to-left support.
+- Light and dark themes, a projects section, and a writing section.
+- A configurable competitive-programming section with optional Codeforces integration.
+
+## Getting started
+
+Clone the repository and install its dependencies:
+
+```sh
+git clone https://github.com/Huthaifa-Abdallah/portfolio.git
+cd portfolio
+npm ci
+npm run dev
+```
 
 ## Commands
 
